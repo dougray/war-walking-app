@@ -17,6 +17,9 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+// True when this Gradle run builds an App Bundle (bundleRelease etc.), for Play.
+val buildingBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+
 android {
     // Lint issues that existed when CI started are recorded here and
     // tolerated; any new one fails the build. Shrink the file, don't grow it.
@@ -58,27 +61,11 @@ android {
 
     // One APK per CPU type next to the universal one: IzzyOnDroid takes an APK
     // under 30 MB, and MapLibre's native library alone is ~10 MB per CPU type.
+    // Off for App Bundles: AGP refuses to build a bundle with ABI splits on
+    // (issuetracker.google.com/402800800), and Play splits the bundle itself.
     splits {
         abi {
-            isEnable = true
-            reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
-        }
-    }
-    // The dependency list AGP embeds in an APK is encrypted with a Google key, so
-    // F-Droid and IzzyOnDroid can't read it and reject it. Play still gets it in
-    // the App Bundle.
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = true
-    }
-
-    // One APK per CPU type next to the universal one: IzzyOnDroid takes an APK
-    // under 30 MB, and MapLibre's native library alone is ~10 MB per CPU type.
-    splits {
-        abi {
-            isEnable = true
+            isEnable = !buildingBundle
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
             isUniversalApk = true
