@@ -1,0 +1,6 @@
+Live map of every network around you, signal coverage hexagons and Targets (where each network probably is).
+Routes that lead you down streets you haven't scanned yet, with turn-by-turn.
+Training: heart rate zones, fitness, splits and best efforts.
+Pair a WarWalker Pi scanner for 5 and 6 GHz Wi-Fi and a second Bluetooth radio.
+WiGLE uploads retry on their own; walks survive the app closing.
+Asks for fewer Health Connect permissions.

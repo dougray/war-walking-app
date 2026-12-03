@@ -30,8 +30,8 @@ android {
         applicationId = "com.warwalking.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
     }
 
     signingConfigs {
@@ -54,6 +54,42 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+    }
+
+    // One APK per CPU type next to the universal one: IzzyOnDroid takes an APK
+    // under 30 MB, and MapLibre's native library alone is ~10 MB per CPU type.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
+        }
+    }
+    // The dependency list AGP embeds in an APK is encrypted with a Google key, so
+    // F-Droid and IzzyOnDroid can't read it and reject it. Play still gets it in
+    // the App Bundle.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
+    }
+
+    // One APK per CPU type next to the universal one: IzzyOnDroid takes an APK
+    // under 30 MB, and MapLibre's native library alone is ~10 MB per CPU type.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
+        }
+    }
+    // The dependency list AGP embeds in an APK is encrypted with a Google key, so
+    // F-Droid and IzzyOnDroid can't read it and reject it. Play still gets it in
+    // the App Bundle.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
     }
 
     compileOptions {

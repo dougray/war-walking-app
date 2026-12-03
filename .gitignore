@@ -29,3 +29,4 @@ android/app/debug/
 
 # --- Personal strings for the export check (never committed) ---
 private/
+dist/
