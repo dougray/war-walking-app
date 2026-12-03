@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>WarWalker</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.healthcare-fitness</string>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>WarWalker connects to your WarWalker scanner over Bluetooth to receive the Wi-Fi and Bluetooth networks it finds and to show your run on its screen. It keeps the link while the phone is locked in your vest.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>WarWalker reads your step count for the time of each run to check the run was walked or run (points need verified steps).</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>WarWalker can save your runs to Apple Health as workouts, with the route.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>GPL-3.0-or-later. See LICENSE.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>WarWalker keeps recording your route while the phone is locked during a run, so the networks it finds still get a location. Location is only used while a run is going.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>WarWalker records your route while you run and adds your location to networks the scanner finds without its own GPS fix. Your location stays on this phone unless you upload a run to WiGLE.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>WarWalker counts your steps during a run to show them live. Points still use the steps Apple Health has recorded.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>location</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

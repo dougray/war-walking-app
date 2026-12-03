@@ -1,0 +1,4 @@
+# The MediaTek MT7921AU Wi-Fi 6E USB adapter is always wlan1 (all-band scanner);
+# the Pi's onboard brcmfmac stays wlan0.
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="mt7921u", NAME="wlan1"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="brcmfmac", NAME="wlan0"

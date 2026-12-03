@@ -10,7 +10,11 @@ data class LiveScanEntry(
     val ssid: String,
     val rssi: Int,
     val type: String, // "WIFI" or "BLE"
-    val lastSeenAt: Long
+    val lastSeenAt: Long,
+    /** "phone" or "scanner" (the Pi). */
+    val source: String = "phone",
+    /** "2.4", "5", "6" or "ble" when known. */
+    val band: String? = null,
 )
 
 /**

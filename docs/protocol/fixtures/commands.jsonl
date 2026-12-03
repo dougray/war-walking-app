@@ -1,0 +1,10 @@
+{"cmd":"start","session":"2026-11-06T08-15-02"}
+{"cmd":"stop"}
+{"cmd":"replay","from":0}
+{"cmd":"replay","from":1180}
+{"cmd":"route","name":"Fresh 5k – Ñ","points":[[30.27,-97.73],[30.28,-97.73]],"turns":[{"lat":30.28,"lon":-97.73,"dir":"right","street":"Elm St"}]}
+{"cmd":"streets","scanned":[[[30.27,-97.73],[30.28,-97.73]]],"fresh":[[[30.27,-97.74],[30.28,-97.74]]]}
+{"cmd":"stats","dist":3410.0,"moving":1457,"pace":352,"hr":152,"fresh":0.71,"newNets":38}
+{"cmd":"stats","dist":0.0,"moving":0,"pace":null,"hr":null,"fresh":null,"newNets":0}
+{"cmd":"settings","flip":false,"fields":["dist","time","pace","hr","elev","heading","wifi","ble","new","fresh"],"bands":{"2.4":true,"5":true,"6":false,"ble":true},"units":"mi"}
+{"cmd":"time","ts":1793975400000}

@@ -1,0 +1,35 @@
+[Unit]
+Description=WarWalker scanner (Wi-Fi/BLE logging, GPS, e-ink, phone link)
+Wants=bluetooth.service gpsd.socket
+After=bluetooth.service gpsd.socket pisugar-server.service time-sync.target
+
+[Service]
+Type=simple
+# Runs as root on purpose. It needs CAP_NET_ADMIN (`iw scan`, `ip link set
+# wlan1 up`), CAP_SYS_TIME (clock from GPS / phone), BlueZ's GATT and
+# advertising managers on the system bus (BlueZ's D-Bus policy only lets root
+# and the `bluetooth` group in), /dev/spidev0.0 + /dev/gpiochip0 (e-ink,
+# buttons), /dev/i2c-1 (compass) and `systemctl poweroff` from the menu. A
+# dedicated user would need AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+# CAP_SYS_TIME, the bluetooth/spi/gpio/i2c groups and a polkit rule for
+# poweroff; on a single-purpose device that is more moving parts for little
+# gain. The hardening below still applies to root.
+User=root
+WorkingDirectory=/var/lib/warwalker
+# wlan1 is NetworkManager-unmanaged, so nothing else brings it up. The scanner
+# also does this itself whenever `iw` says "Network is down (-100)" (re-plug).
+ExecStartPre=-/usr/sbin/iw reg set US
+ExecStartPre=-/usr/sbin/ip link set wlan1 up
+ExecStart=/opt/warwalker/venv/bin/python -m warwalker_scanner --config /etc/warwalker/scanner.json
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+# leave time for the final full e-ink refresh + panel sleep (~5 s)
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

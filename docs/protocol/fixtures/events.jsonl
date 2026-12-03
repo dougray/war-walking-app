@@ -1,0 +1,18 @@
+{"t":"hello","seq":0,"proto":1,"fw":"0.1.0","model":"pi-zero-2w","bands":["2.4","5","6","ble"],"gps":true,"compass":true,"session":"2026-11-06T08-15-02"}
+{"t":"wifi","seq":1,"ts":1793975401500,"bssid":"a0:b1:c2:d3:e4:f5","ssid":"HomeNet","auth":"[WPA2-PSK-CCMP][RSN-PSK-CCMP][ESS]","freq":2437,"ch":6,"rssi":-58,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":2,"ts":1793975402000,"bssid":"a0:b1:c2:d3:e4:f6","ssid":"HomeNet-5G","auth":"[WPA2-PSK-CCMP][RSN-PSK-CCMP][ESS]","freq":5180,"ch":36,"rssi":-66,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":3,"ts":1793975402500,"bssid":"a0:b1:c2:d3:e4:f7","ssid":"HomeNet-6E","auth":"[RSN-SAE-CCMP][ESS]","freq":5955,"ch":1,"rssi":-71,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":4,"ts":1793975403000,"bssid":"a0:b1:c2:d3:e4:f8","ssid":"Lab6E-ch33","auth":"[RSN-SAE-CCMP][ESS]","freq":6115,"ch":33,"rssi":-74,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":5,"ts":1793975403500,"bssid":"0a:00:00:00:00:01","ssid":"","auth":"[WPA2-PSK-CCMP][ESS]","freq":2412,"ch":1,"rssi":-80,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":6,"ts":1793975404000,"bssid":"0a:00:00:00:00:02","ssid":"Café ☕ 東京 🛜","auth":"[WPA2-PSK-CCMP][ESS]","freq":2462,"ch":11,"rssi":-61,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":7,"ts":1793975404500,"bssid":"0a:00:00:00:00:03","ssid":"say \"hi\", \\ back\nslash\t\u0001","auth":"[ESS]","freq":5745,"ch":149,"rssi":-77,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":8,"ts":1793975405000,"bssid":"0a:00:00:00:00:04","ssid":"é combining","auth":"[WEP][ESS]","freq":2437,"ch":6,"rssi":-85,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"wifi","seq":9,"ts":1793975405500,"bssid":"0a:00:00:00:00:05","ssid":"NoFixYet","auth":"[ESS]","freq":2437,"ch":6,"rssi":-70,"lat":null,"lon":null,"alt":null,"acc":null}
+{"t":"ble","seq":10,"ts":1793975406000,"mac":"f4:5c:89:aa:bb:cc","name":"Demo Watch","rssi":-64,"mfr":76,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"ble","seq":11,"ts":1793975406500,"mac":"c0:ff:ee:00:00:01","name":"","rssi":-90,"mfr":null,"lat":30.2672,"lon":-97.7431,"alt":151.2,"acc":4.5}
+{"t":"ble","seq":12,"ts":1793975407000,"mac":"c0:ff:ee:00:00:02","name":"Tile","rssi":-82,"mfr":199,"lat":null,"lon":null,"alt":null,"acc":null}
+{"t":"mark","seq":13,"ts":1793975407500,"lat":30.2672,"lon":-97.7431}
+{"t":"status","seq":14,"ts":1793975408000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":5,"5":2,"6":2,"ble":3},"adapter":false,"rows":10,"session":"2026-11-06T08-15-02","page":"compass"}
+{"t":"status","seq":15,"ts":1793975408500,"bat":78,"charging":false,"gps":{"fix":0,"sats":9,"lat":null,"lon":null,"alt":null,"acc":null,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":5,"5":2,"6":2,"ble":3},"adapter":false,"rows":10,"session":"2026-11-06T08-15-02","page":"compass"}
+{"t":"ended","seq":16,"session":"2026-11-06T08-15-02","rows":10,"file":"WigleWifi_2026-11-06T08-15-02.csv"}
+{"t":"future","seq":99,"x":1}

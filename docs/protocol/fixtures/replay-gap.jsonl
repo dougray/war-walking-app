@@ -1,0 +1,21 @@
+{"dir":"note","msg":"connected: phone receives seq 1-4 (status 3 included)"}
+{"dir":"scanner","msg":{"t":"wifi","seq":1,"ts":1793975411000,"bssid":"10:00:00:00:00:01","ssid":"A","auth":"[ESS]","freq":2412,"ch":1,"rssi":-60,"lat":30.2673,"lon":-97.7432,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"wifi","seq":2,"ts":1793975411500,"bssid":"10:00:00:00:00:02","ssid":"B","auth":"[ESS]","freq":5180,"ch":36,"rssi":-61,"lat":30.2674,"lon":-97.7433,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"status","seq":3,"ts":1793975412000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":1,"5":1,"6":0,"ble":0},"adapter":false,"rows":2,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"scanner","msg":{"t":"ble","seq":4,"ts":1793975412500,"mac":"20:00:00:00:00:01","name":"C","rssi":-70,"mfr":null,"lat":30.2675,"lon":-97.7434,"alt":151.2,"acc":4.5}}
+{"dir":"note","msg":"link drops: seq 5-10 are produced but never reach the phone (status 7 is not logged)"}
+{"dir":"note","msg":"reconnect: hello (info read) shows the same session"}
+{"dir":"scanner","msg":{"t":"hello","seq":0,"proto":1,"fw":"0.1.0","model":"pi-zero-2w","bands":["2.4","5","6","ble"],"gps":true,"compass":true,"session":"2026-11-06T08-15-02"}}
+{"dir":"note","msg":"phone asks from its first gap (floor = 4), not its highest seq"}
+{"dir":"phone","msg":{"cmd":"replay","from":4}}
+{"dir":"scanner","msg":{"t":"wifi","seq":5,"ts":1793975413000,"bssid":"10:00:00:00:00:03","ssid":"D","auth":"[ESS]","freq":2437,"ch":6,"rssi":-62,"lat":30.2676,"lon":-97.7435,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"wifi","seq":6,"ts":1793975413500,"bssid":"10:00:00:00:00:04","ssid":"E","auth":"[ESS]","freq":5955,"ch":1,"rssi":-63,"lat":30.2677,"lon":-97.7436,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"ble","seq":8,"ts":1793975414500,"mac":"20:00:00:00:00:02","name":"F","rssi":-71,"mfr":76,"lat":30.2678,"lon":-97.7437,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"mark","seq":9,"ts":1793975415000,"lat":30.2678,"lon":-97.7437}}
+{"dir":"scanner","msg":{"t":"wifi","seq":10,"ts":1793975415500,"bssid":"10:00:00:00:00:05","ssid":"G","auth":"[ESS]","freq":2462,"ch":11,"rssi":-64,"lat":30.2679,"lon":-97.7438,"alt":151.2,"acc":4.5}}
+{"dir":"note","msg":"live traffic resumes after the replay"}
+{"dir":"scanner","msg":{"t":"status","seq":11,"ts":1793975416000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":3,"5":1,"6":1,"ble":2},"adapter":false,"rows":7,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"scanner","msg":{"t":"wifi","seq":12,"ts":1793975416500,"bssid":"10:00:00:00:00:06","ssid":"H","auth":"[ESS]","freq":2412,"ch":1,"rssi":-65,"lat":30.268,"lon":-97.7439,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"status","seq":13,"ts":1793975417000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":4,"5":1,"6":1,"ble":2},"adapter":false,"rows":8,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"scanner","msg":{"t":"status","seq":14,"ts":1793975417500,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":4,"5":1,"6":1,"ble":2},"adapter":false,"rows":8,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"note","msg":"expected: phone has 1-14 with no gaps; seq 7 (never-logged status) counted present once the replay settles"}

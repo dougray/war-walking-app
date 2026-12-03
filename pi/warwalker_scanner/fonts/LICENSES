@@ -1,0 +1,19 @@
+Fonts bundled with the WarWalker Pi scanner
+===========================================
+
+DejaVuSans-Bold.ttf, DejaVuSansMono.ttf, DejaVuSansMono-Bold.ttf,
+DejaVuSansCondensed-Bold.ttf  (DejaVu Fonts 2.35 / 2.37)
+  License: Bitstream Vera Fonts license + Arev Fonts license (DejaVu changes
+  are public domain). Free to use, copy and redistribute, including bundled
+  with software. Full text: LICENSE_DEJAVU
+  Source: https://dejavu-fonts.github.io/
+  Used for: big condensed-bold numbers (DejaVuSansCondensed-Bold); the other
+  faces stay for compatibility.
+
+spleen-5x8.otb, spleen-6x12.otb, spleen-8x16.otb  (Spleen 2.2.0)
+  License: BSD 2-Clause, Copyright (c) 2018-2026 Frederic Cambus.
+  Full text: LICENSE_SPLEEN
+  Source: https://github.com/fcambus/spleen (release 2.2.0, unmodified)
+  Used for: all small text. Loaded at their native bitmap strike so every
+  glyph is pixel-perfect on the 1-bit panel (6x12 labels, 8x16 values,
+  5x8 only for satellite PRN numbers).

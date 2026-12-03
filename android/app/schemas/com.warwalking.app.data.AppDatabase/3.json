@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "cb4ff2161d6cf17ac791d0dec8ce6f23",
+    "entities": [
+      {
+        "tableName": "walk_sessions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startTime` INTEGER NOT NULL, `endTime` INTEGER NOT NULL, `stepsCounted` INTEGER NOT NULL, `apDiscovered` INTEGER NOT NULL, `title` TEXT, `wigleTransId` TEXT, `createdAt` INTEGER NOT NULL, `routePoints` TEXT, `csvPath` TEXT, `syncError` TEXT, `stepSource` TEXT, `sensorSteps` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startTime",
+            "columnName": "startTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endTime",
+            "columnName": "endTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepsCounted",
+            "columnName": "stepsCounted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apDiscovered",
+            "columnName": "apDiscovered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "wigleTransId",
+            "columnName": "wigleTransId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routePoints",
+            "columnName": "routePoints",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "csvPath",
+            "columnName": "csvPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepSource",
+            "columnName": "stepSource",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sensorSteps",
+            "columnName": "sensorSteps",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cb4ff2161d6cf17ac791d0dec8ce6f23')"
+    ]
+  }
+}

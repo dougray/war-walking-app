@@ -1,0 +1,16 @@
+{"dir":"scanner","msg":{"t":"hello","seq":0,"proto":1,"fw":"0.1.0","model":"pi-zero-2w","bands":["2.4","5","6","ble"],"gps":true,"compass":true,"session":"boot-2026-11-06T08-00-00"}}
+{"dir":"scanner","msg":{"t":"wifi","seq":1,"ts":1793975419000,"bssid":"30:00:00:00:00:01","ssid":"Old1","auth":"[ESS]","freq":2412,"ch":1,"rssi":-60,"lat":30.2673,"lon":-97.7432,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"status","seq":2,"ts":1793975419500,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":1,"5":0,"6":0,"ble":0},"adapter":false,"rows":1,"session":"boot-2026-11-06T08-00-00","page":"compass"}}
+{"dir":"note","msg":"phone starts a run: rows are held until a status/hello names the new session"}
+{"dir":"phone","msg":{"cmd":"time","ts":1793975400000}}
+{"dir":"phone","msg":{"cmd":"start","session":"2026-11-06T08-15-02"}}
+{"dir":"scanner","msg":{"t":"ended","seq":3,"session":"boot-2026-11-06T08-00-00","rows":1,"file":"WigleWifi_boot-2026-11-06T08-00-00.csv"}}
+{"dir":"scanner","msg":{"t":"status","seq":1,"ts":1793975421000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":0,"5":0,"6":0,"ble":0},"adapter":false,"rows":0,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"scanner","msg":{"t":"wifi","seq":2,"ts":1793975421500,"bssid":"30:00:00:00:00:02","ssid":"New1","auth":"[ESS]","freq":5180,"ch":36,"rssi":-62,"lat":30.2674,"lon":-97.7433,"alt":151.2,"acc":4.5}}
+{"dir":"scanner","msg":{"t":"status","seq":3,"ts":1793975422000,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":0,"5":1,"6":0,"ble":0},"adapter":false,"rows":1,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"note","msg":"phone re-sends start for the same session (e.g. after reconnect): no rollover, the scanner confirms with a status"}
+{"dir":"phone","msg":{"cmd":"start","session":"2026-11-06T08-15-02"}}
+{"dir":"scanner","msg":{"t":"status","seq":4,"ts":1793975422500,"bat":78,"charging":false,"gps":{"fix":3,"sats":9,"lat":30.265851,"lon":-97.745139,"alt":162.2,"acc":4.0,"hdop":0.9,"speed":2.8,"course":90.0},"heading":null,"radios":{"2.4":0,"5":1,"6":0,"ble":0},"adapter":false,"rows":1,"session":"2026-11-06T08-15-02","page":"compass"}}
+{"dir":"scanner","msg":{"t":"ble","seq":5,"ts":1793975423000,"mac":"40:00:00:00:00:01","name":"New2","rssi":-70,"mfr":null,"lat":30.2675,"lon":-97.7434,"alt":151.2,"acc":4.5}}
+{"dir":"phone","msg":{"cmd":"stop"}}
+{"dir":"scanner","msg":{"t":"ended","seq":6,"session":"2026-11-06T08-15-02","rows":2,"file":"WigleWifi_2026-11-06T08-15-02.csv"}}

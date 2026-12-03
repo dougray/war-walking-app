@@ -1,0 +1,15 @@
+{
+  "data_dir": "/var/lib/warwalker",
+  "profile": "auto",
+  "battery": "auto",
+  "epd_model": "auto",
+  "wifi_ifaces": {"wlan1": null, "wlan0": ["2.4"]},
+  "bt_adapter": "auto",
+  "compass_declination": 2.5,
+  "compass_mount_offset": 0.0,
+  "button_prev_pin": 5,
+  "button_next_pin": 6,
+  "display": "epd",
+  "partial_every": 5.0,
+  "full_every": 180.0
+}

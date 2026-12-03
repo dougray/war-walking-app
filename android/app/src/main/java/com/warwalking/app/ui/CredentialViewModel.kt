@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.warwalking.app.WigleCredentialStore
 import com.warwalking.app.network.WigleRepository
+import com.warwalking.app.network.friendlyWigleMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,9 +35,7 @@ class CredentialViewModel(
                 WigleCredentialStore.save(context, apiName.trim(), apiToken.trim(), profile.userid)
                 _uiState.value = CredentialUiState.Success(profile)
             }.onFailure { exception ->
-                _uiState.value = CredentialUiState.Error(
-                    exception.localizedMessage ?: "Unable to reach WiGLE's servers."
-                )
+                _uiState.value = CredentialUiState.Error(friendlyWigleMessage(exception))
             }
         }
     }

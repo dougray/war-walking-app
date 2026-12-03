@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warwalker-scanner"
+version = "0.1.0"
+description = "WarWalker Raspberry Pi scanner: passive Wi-Fi 2.4/5/6 GHz + BLE logging, GPS, e-ink, BLE link to the phone"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.9"
+dependencies = [
+    # 9.4 = Debian Bookworm's python3-pil, which install.sh uses on the Pi. Debian
+    # backports Pillow's security fixes into it, and unattended-upgrades applies
+    # them, so this floor stays at Bookworm's version on purpose. Dev and CI
+    # installs use requirements-test.txt (a current Pillow) instead.
+    "Pillow>=9.4",
+]
+
+[project.optional-dependencies]
+# Pi only. gpiozero/lgpio/spidev come from apt (python3-gpiozero, python3-lgpio,
+# python3-spidev) through a --system-site-packages venv, see install.sh.
+pi = ["bleak>=0.21,<4", "dbus-next>=0.2.3", "smbus2>=0.4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+warwalker-scanner = "warwalker_scanner.__main__:main"
+
+[tool.setuptools]
+packages = ["warwalker_scanner"]
+
+[tool.setuptools.package-data]
+warwalker_scanner = ["fonts/*.ttf", "fonts/*.otb", "fonts/LICENSE*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# dbus-next takes D-Bus type signatures as annotations ("as", "ay", "a{sv}"),
+# which ruff tries to parse as Python names (F722 syntax, F821 undefined name).
+# They are correct as written. Scoped to this one file.
+"warwalker_scanner/gatt.py" = ["F722", "F821"]

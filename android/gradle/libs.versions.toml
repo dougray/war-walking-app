@@ -14,6 +14,11 @@ coroutines = "1.9.0"
 room = "2.8.4"
 securityCrypto = "1.1.0"
 ksp = "2.3.11"
+junit = "4.13.2"
+# Map rendering: MapLibre (open source, no API key) with OpenFreeMap's OSM-based style.
+maplibre = "13.7.1"
+# Custom Tabs for Strava OAuth.
+browser = "1.10.0"
 
 [libraries]
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -36,6 +41,9 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+maplibre-android = { group = "org.maplibre.gl", name = "android-sdk-opengl", version.ref = "maplibre" }
+browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
 security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
 
 [plugins]

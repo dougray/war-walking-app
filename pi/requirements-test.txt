@@ -1,0 +1,7 @@
+# What the Pi scanner's tests need on a non-Pi machine (lab CI installs every
+# requirements*.txt before running pytest). On the Pi itself install.sh sets up
+# the full set from pyproject.toml.
+# 13.0.0 fixes CVE-2026-112902/-128067/-112899/-128066 and GHSA-78g4-xqwv-q3g8
+# (needs Python 3.11+, fine for CI; the Pi install keeps pyproject.toml's floor).
+Pillow>=13.0.0
+dbus-next>=0.2.3

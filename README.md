@@ -1,12 +1,19 @@
 # WarWalker
 
-A gamified wardriving fitness app: scan Wi-Fi/BLE with your phone, verify the walk with Health Connect step data, and upload the session straight to WiGLE. Android + Android Wear only.
+A gamified wardriving fitness app: scan Wi-Fi/BLE on a walk or run, verify the walk with step data, and upload the session straight to WiGLE.
+
+This repo holds every part of WarWalker:
+
+- `android/`: the Android app (scans with the phone itself, or pairs with a scanner).
+- `ios/`: the iPhone and Apple Watch apps, plus a Mac stand-in scanner for testing. iOS can't scan Wi-Fi, so the iPhone app pairs with a scanner.
+- `pi/`: the Raspberry Pi scanner (every Wi-Fi band + BLE, GPS, e-ink screen), including pwnagotchi hardware reuse.
+- `docs/protocol/`: the scanner <-> phone Bluetooth protocol (`ble-v1.md`), shared test fixtures and the WigleWifi CSV format.
 
 This repo was scaffolded from a design conversation (originally drafted with Gemini) covering the architecture, DB schema, FastAPI backend, and Kotlin client. Claude reviewed that draft for correctness before turning it into a real, buildable project — see **Fixes applied** below for what was wrong in the original and why.
 
 ## License
 
-Copyright 2026 dougray. Licensed under the [Apache License 2.0](LICENSE): anyone can use, study, modify and redistribute this code, including in closed products, with an explicit patent grant. There is no CONTRIBUTING guide or CLA yet.
+Copyright (C) 2026 DugCanLift. Licensed under the [GNU General Public License v3.0 or later](LICENSE) - meaning anyone can use, study, and modify this code, but any distributed derivative work must also be open-sourced under GPL-3.0. There is no CONTRIBUTING guide or CLA yet.
 
 ## Architecture
 
@@ -19,11 +26,14 @@ The app talks to **WiGLE's API directly** - there is no backend server required 
 
 ```
 android/            Native Kotlin app (Jetpack Compose, Health Connect, Room, Retrofit)
+ios/                iPhone + Apple Watch apps and the Mac stand-in scanner (Swift, xcodegen)
+pi/                 Raspberry Pi scanner (Python, systemd)
+docs/protocol/      Bluetooth protocol, fixtures, CSV format
 ```
 
 ## Opening the Android app
 
-1. Open `android/` in Android Studio (SDK 37 / build-tools 36.0.0 already detected on this machine; AGP 9.3.0 needs Gradle 9.5.0 + JDK 17, both satisfied here).
+1. Open `android/` in Android Studio (AGP 9.3.0 needs Gradle 9.5.0 and JDK 17).
 2. Build and run. There's no server URL to configure - the app talks to `api.wigle.net` directly over HTTPS.
 3. In the app's **Settings** tab, enter your WiGLE API Name and Token (see below for where to get them) and tap Verify & Save.
 
@@ -33,7 +43,9 @@ Log into [wigle.net](https://wigle.net) normally, then go to your **Account** pa
 
 ## Known gaps / next steps
 
-- The Settings screen's Wi-Fi/BLE scan toggles are UI-only — `WarWalkingService` currently always scans everything. Wire the toggle state through to the service via intent extras if you want per-radio control.
+- The Settings screen's scan switches are persisted (`ScanSettingsStore`) and honored by `WarWalkingService`, live during a walk. `WifiManager.startScan()` can't target one band, so the 2.4/5 GHz switches drop rows from a disabled band before they are logged or uploaded (5 GHz also covers 6 GHz).
+- Live steps need the Android 10+ Physical activity (`ACTIVITY_RECOGNITION`) permission, asked with a rationale on the first walk; without it the dashboard shows "Off" with a Turn on action. Saved points still only come from Health Connect-verified steps (anti-cheat); the sensor's count is stored for display as "unverified".
+- A walk's WigleWifi CSV is kept until WiGLE accepts it (no keys, or a failed upload, no longer deletes it); History offers "Upload to WiGLE" for those walks. Walks interrupted by the process being killed mid-walk are not recovered.
 - Event Board tab (Turf War time-limited leaderboards) is still a placeholder - this was part of the original design and hasn't been rebuilt against the WiGLE-direct architecture yet.
 - Health Connect's step-verification path is implemented but not yet proven with real movement - everything tested so far has been from a stationary phone, so `fetchStepsDelta` has never actually returned a nonzero value in practice. Needs a real outdoor walk to confirm.
 - No live view of currently-detected networks during a walk (like WiGLE's own app) - planned next: move Start Walk to the top of the dashboard and show the live scan list in the middle.
@@ -45,7 +57,9 @@ An earlier design routed registration, session sync and a social feed through a 
 
 ## Verified
 
-**WiGLE-direct pivot** (current architecture): the full rewrite - Room database, encrypted credential storage, direct WiGLE API calls, Profile/History/Settings screens - compiled clean on the first `assembleDebug` attempt. Installed and exercised live on the physical test device (test phone, Android 14): started a real walk, captured genuine neighboring Wi-Fi networks, stopped the session, and confirmed - all with zero backend running anywhere - that the session persisted to the local database, the streak correctly advanced to "1 Days Active" (computed live from that local data), the session appeared reactively in History, the rename dialog worked, and the Profile tab's not-signed-in state and local 7-day chart both rendered correctly with no crashes.
+**WiGLE-direct pivot** (current architecture): the full rewrite - Room database, encrypted credential storage, direct WiGLE API calls, Profile/History/Settings screens - compiled clean on the first `assembleDebug` attempt. Installed and exercised live on the physical test device (an Android 14 phone): started a real walk, captured genuine neighboring Wi-Fi networks, stopped the session, and confirmed - all with zero backend running anywhere - that the session persisted to the local database, the streak correctly advanced to "1 Days Active" (computed live from that local data), the session appeared reactively in History, the rename dialog worked, and the Profile tab's not-signed-in state and local 7-day chart both rendered correctly with no crashes.
+
+**Backend** (now optional, `backend/`): `./gradlew :app:assembleDebug` history aside, the FastAPI stack was independently validated earlier - all three migrations applied against a real local Postgres 16 with zero errors, and the app was run against it directly (not mocked): registration correctly round-tripped to the live WiGLE API and rejected bad credentials, and the full feed/kudos/comments/session flow (including ownership checks and idempotent kudos) was exercised end-to-end with `curl`.
 
 Getting to a green build surfaced one thing no amount of code review would have caught: **AGP 9.0+ bundles Kotlin compilation directly into `com.android.application`** and now rejects the separate `org.jetbrains.kotlin.android` plugin outright, and the old `kotlinOptions { jvmTarget = ... }` DSL block goes with it (jvmTarget now just follows `compileOptions`). `android/build.gradle.kts` and `android/app/build.gradle.kts` are already written for the new model — if you're pattern-matching against older Android tutorials/AI output, expect them to still show the pre-9.0 two-plugin form.
 

@@ -1,0 +1,225 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "9ec3156e3eb890c493ccd5e722e53015",
+    "entities": [
+      {
+        "tableName": "walk_sessions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startTime` INTEGER NOT NULL, `endTime` INTEGER NOT NULL, `stepsCounted` INTEGER NOT NULL, `apDiscovered` INTEGER NOT NULL, `title` TEXT, `wigleTransId` TEXT, `createdAt` INTEGER NOT NULL, `routePoints` TEXT, `csvPath` TEXT, `syncError` TEXT, `stepSource` TEXT, `sensorSteps` INTEGER, `trackPoints` TEXT, `hrSamples` TEXT, `distanceM` REAL, `movingSeconds` REAL, `wifi24Count` INTEGER, `wifi5Count` INTEGER, `wifi6Count` INTEGER, `bleCount` INTEGER, `newToMe` INTEGER, `newToWigle` INTEGER, `usedScanner` INTEGER, `stravaUploadId` TEXT, `stravaActivityId` TEXT, `stravaError` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startTime",
+            "columnName": "startTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endTime",
+            "columnName": "endTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepsCounted",
+            "columnName": "stepsCounted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apDiscovered",
+            "columnName": "apDiscovered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "wigleTransId",
+            "columnName": "wigleTransId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routePoints",
+            "columnName": "routePoints",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "csvPath",
+            "columnName": "csvPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepSource",
+            "columnName": "stepSource",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sensorSteps",
+            "columnName": "sensorSteps",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "trackPoints",
+            "columnName": "trackPoints",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hrSamples",
+            "columnName": "hrSamples",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "distanceM",
+            "columnName": "distanceM",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "movingSeconds",
+            "columnName": "movingSeconds",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "wifi24Count",
+            "columnName": "wifi24Count",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "wifi5Count",
+            "columnName": "wifi5Count",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "wifi6Count",
+            "columnName": "wifi6Count",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bleCount",
+            "columnName": "bleCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "newToMe",
+            "columnName": "newToMe",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "newToWigle",
+            "columnName": "newToWigle",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "usedScanner",
+            "columnName": "usedScanner",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stravaUploadId",
+            "columnName": "stravaUploadId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stravaActivityId",
+            "columnName": "stravaActivityId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stravaError",
+            "columnName": "stravaError",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "seen_networks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`mac` TEXT NOT NULL, `firstSeen` INTEGER NOT NULL, PRIMARY KEY(`mac`))",
+        "fields": [
+          {
+            "fieldPath": "mac",
+            "columnName": "mac",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstSeen",
+            "columnName": "firstSeen",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "mac"
+          ]
+        }
+      },
+      {
+        "tableName": "wigle_cells",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `total` INTEGER NOT NULL, `medianLastSeenEpochDay` INTEGER, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "total",
+            "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medianLastSeenEpochDay",
+            "columnName": "medianLastSeenEpochDay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fetchedAt",
+            "columnName": "fetchedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9ec3156e3eb890c493ccd5e722e53015')"
+    ]
+  }
+}

@@ -4,105 +4,146 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
-// Monochrome CRT palette: reds carry emphasis (headline numbers, the active
-// action), greys carry structure (labels, borders, secondary surfaces), black
-// is the base. No green/other hues - full red coverage read as too intense
-// ("hurts") when tried, so brightness/tone is what creates hierarchy here,
-// not a second color family. Every ColorScheme slot is set explicitly;
-// leaving any to Material3's defaults reintroduces its baseline purple/teal.
+/**
+ * "Night Radar": the shared WarWalker look (the iPhone app uses the same
+ * tokens). Dark-first, navy base, radar-green primary with a cyan second
+ * accent, and one fixed color per radio band so 2.4 / 5 / 6 GHz / BLE read the
+ * same everywhere (chips, gauges, blips, history stats). Dynamic color stays
+ * off: the band colors are part of the information, not decoration.
+ */
+object NightRadar {
+    // Base
+    val BackgroundTop = Color(0xFF070B14)
+    val BackgroundBottom = Color(0xFF0B1424)
+    val Surface = Color(0xFF111A2E)
+    val SurfaceHigh = Color(0xFF16223A)
+    val SurfaceInset = Color(0xFF0A1222)
+    val Border = Color(0xFF1F2B45)
 
-private val CrtBlack = Color(0xFF050505)
-private val CrtSurfaceDim = Color(0xFF0A0A0A)
-private val CrtSurface = Color(0xFF121212)
-private val CrtSurfaceBright = Color(0xFF242424)
-private val CrtSurfaceContainerLowest = Color(0xFF000000)
-private val CrtSurfaceContainerLow = Color(0xFF0D0D0D)
-private val CrtSurfaceContainer = Color(0xFF161616)
-private val CrtSurfaceContainerHigh = Color(0xFF202020)
-private val CrtSurfaceContainerHighest = Color(0xFF2A2A2A)
+    // Accents
+    val Green = Color(0xFF3DFFA2)
+    val Cyan = Color(0xFF36D6FF)
+    val Danger = Color(0xFFFF4D6D)
+    val DangerEnd = Color(0xFFFF8A5B)
+    val Amber = Color(0xFFFFB547)
+    val Gold = Color(0xFFFFD84D)
 
-private val OutlineGrey = Color(0xFF3A3A3A)
-private val MutedGreyText = Color(0xFF9E9E9E)
+    // Radio bands
+    val Band24 = Color(0xFF4DA3FF)
+    val Band5 = Color(0xFF2EE6C9)
+    val Band6 = Color(0xFFB57BFF)
+    val BandBle = Color(0xFFFF9F43)
 
-private val PhosphorRed = Color(0xFFFF3B3B)
-private val PhosphorRedContainer = Color(0xFF2A0A0A)
-private val DeepRed = Color(0xFFB23A3A)
-private val DeepRedContainer = Color(0xFF241414)
+    // Map layers (MapLibre wants hex strings)
+    const val MAP_SCANNED = "#3DFFA2"
+    const val MAP_FRESH = "#FF4D6D"
+    const val MAP_ROUTE = "#FFC94D"
+    val MapRoute = Color(0xFFFFC94D)
+
+    // Text
+    val TextPrimary = Color(0xFFEAF2FF)
+    val TextSecondary = Color(0xFF8A9BB8)
+    /** Dark ink for text on the green/cyan and red/orange gradients. */
+    val OnAccent = Color(0xFF04140C)
+
+    val backgroundBrush: Brush get() = Brush.verticalGradient(listOf(BackgroundTop, BackgroundBottom))
+    val primaryBrush: Brush get() = Brush.horizontalGradient(listOf(Green, Cyan))
+    val dangerBrush: Brush get() = Brush.horizontalGradient(listOf(Danger, DangerEnd))
+
+    /** Band color from the wire name ("2.4", "5", "6", "ble") or the live row type ("BLE"). */
+    fun band(wire: String?): Color = when (wire?.lowercase()) {
+        "2.4" -> Band24
+        "5" -> Band5
+        "6" -> Band6
+        "ble" -> BandBle
+        else -> Cyan
+    }
+}
 
 val WarWalkingColorScheme = darkColorScheme(
-    primary = PhosphorRed,
-    onPrimary = Color.Black,
-    primaryContainer = PhosphorRedContainer,
-    onPrimaryContainer = PhosphorRed,
-    inversePrimary = PhosphorRed,
+    primary = NightRadar.Green,
+    onPrimary = NightRadar.OnAccent,
+    primaryContainer = Color(0xFF0E3326),
+    onPrimaryContainer = NightRadar.Green,
+    inversePrimary = Color(0xFF00875A),
 
-    // A deeper, less saturated red - not another hue - for secondary emphasis
-    // (live score readout, selected nav highlight) so it reads as a shade of
-    // the same palette rather than a competing accent color.
-    secondary = DeepRed,
-    onSecondary = Color.Black,
-    secondaryContainer = DeepRedContainer,
-    onSecondaryContainer = PhosphorRed,
+    secondary = NightRadar.Cyan,
+    onSecondary = Color(0xFF021820),
+    secondaryContainer = Color(0xFF0D2C3A),
+    onSecondaryContainer = NightRadar.Cyan,
 
-    tertiary = MutedGreyText,
-    onTertiary = Color.Black,
-    tertiaryContainer = CrtSurfaceContainerHigh,
-    onTertiaryContainer = MutedGreyText,
+    tertiary = NightRadar.Gold,
+    onTertiary = Color(0xFF1E1600),
+    tertiaryContainer = Color(0xFF2E2810),
+    onTertiaryContainer = NightRadar.Gold,
 
-    background = CrtBlack,
-    onBackground = PhosphorRed,
+    background = NightRadar.BackgroundTop,
+    onBackground = NightRadar.TextPrimary,
+    surface = NightRadar.Surface,
+    onSurface = NightRadar.TextPrimary,
+    surfaceVariant = NightRadar.SurfaceHigh,
+    onSurfaceVariant = NightRadar.TextSecondary,
+    surfaceTint = Color.Transparent,
+    inverseSurface = NightRadar.TextPrimary,
+    inverseOnSurface = NightRadar.BackgroundTop,
 
-    surface = CrtSurface,
-    onSurface = PhosphorRed,
-    surfaceVariant = CrtSurfaceContainer,
-    // Labels/captions are grey, not dim red - keeps big red numbers readable
-    // as the thing your eye lands on instead of everything glowing at once.
-    onSurfaceVariant = MutedGreyText,
-    surfaceTint = PhosphorRed,
+    error = NightRadar.Danger,
+    onError = Color(0xFF1A0710),
+    errorContainer = Color(0xFF3A1220),
+    onErrorContainer = NightRadar.Danger,
 
-    inverseSurface = PhosphorRed,
-    inverseOnSurface = Color.Black,
-
-    error = PhosphorRed,
-    onError = Color.Black,
-    errorContainer = PhosphorRedContainer,
-    onErrorContainer = PhosphorRed,
-
-    outline = OutlineGrey,
-    outlineVariant = CrtSurfaceContainerHighest,
+    // Text-field borders need 3:1 against the card (#5B6B8C is ~3.2:1 on #111A2E);
+    // the 1 dp card border stays the quieter #1F2B45.
+    outline = Color(0xFF5B6B8C),
+    outlineVariant = NightRadar.Border,
     scrim = Color.Black,
 
-    surfaceBright = CrtSurfaceBright,
-    surfaceDim = CrtSurfaceDim,
-    surfaceContainer = CrtSurfaceContainer,
-    surfaceContainerHigh = CrtSurfaceContainerHigh,
-    surfaceContainerHighest = CrtSurfaceContainerHighest,
-    surfaceContainerLow = CrtSurfaceContainerLow,
-    surfaceContainerLowest = CrtSurfaceContainerLowest,
+    surfaceBright = Color(0xFF1C2944),
+    surfaceDim = NightRadar.BackgroundTop,
+    surfaceContainerLowest = NightRadar.BackgroundTop,
+    surfaceContainerLow = NightRadar.BackgroundBottom,
+    surfaceContainer = NightRadar.Surface,
+    surfaceContainerHigh = NightRadar.SurfaceHigh,
+    surfaceContainerHighest = Color(0xFF1C2944),
 )
 
-private val baseTypography = Typography()
+private val base = Typography()
+private val Sans = FontFamily.SansSerif
+private fun TextStyle.sans(weight: FontWeight? = null) = copy(fontFamily = Sans, fontWeight = weight ?: fontWeight)
 
 val WarWalkingTypography = Typography(
-    displayLarge = baseTypography.displayLarge.copy(fontFamily = FontFamily.Monospace),
-    displayMedium = baseTypography.displayMedium.copy(fontFamily = FontFamily.Monospace),
-    displaySmall = baseTypography.displaySmall.copy(fontFamily = FontFamily.Monospace),
-    headlineLarge = baseTypography.headlineLarge.copy(fontFamily = FontFamily.Monospace),
-    headlineMedium = baseTypography.headlineMedium.copy(fontFamily = FontFamily.Monospace),
-    headlineSmall = baseTypography.headlineSmall.copy(fontFamily = FontFamily.Monospace),
-    titleLarge = baseTypography.titleLarge.copy(fontFamily = FontFamily.Monospace),
-    titleMedium = baseTypography.titleMedium.copy(fontFamily = FontFamily.Monospace),
-    titleSmall = baseTypography.titleSmall.copy(fontFamily = FontFamily.Monospace),
-    bodyLarge = baseTypography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
-    bodyMedium = baseTypography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-    bodySmall = baseTypography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-    labelLarge = baseTypography.labelLarge.copy(fontFamily = FontFamily.Monospace),
-    labelMedium = baseTypography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-    labelSmall = baseTypography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+    displayLarge = base.displayLarge.sans(),
+    displayMedium = base.displayMedium.sans(),
+    displaySmall = base.displaySmall.sans(),
+    headlineLarge = base.headlineLarge.sans(FontWeight.Bold),
+    headlineMedium = base.headlineMedium.sans(FontWeight.Bold),
+    headlineSmall = base.headlineSmall.sans(FontWeight.Bold),
+    titleLarge = base.titleLarge.sans(FontWeight.Bold),
+    titleMedium = base.titleMedium.sans(FontWeight.SemiBold),
+    titleSmall = base.titleSmall.sans(),
+    bodyLarge = base.bodyLarge.sans(),
+    bodyMedium = base.bodyMedium.sans(),
+    bodySmall = base.bodySmall.sans(),
+    labelLarge = base.labelLarge.sans(FontWeight.SemiBold),
+    labelMedium = base.labelMedium.sans(),
+    labelSmall = base.labelSmall.sans(),
 )
+
+/** Big readouts: heavy weight, tabular figures so counters don't jitter as digits change. */
+object RadarText {
+    val bigNumber = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 38.sp, fontFeatureSettings = "tnum")
+    val number = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, lineHeight = 28.sp, fontFeatureSettings = "tnum")
+    val smallNumber = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum")
+    /** Uppercase, letter-spaced section labels. */
+    val sectionLabel = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 1.6.sp)
+}
 
 @Composable
 fun WarWalkingTheme(content: @Composable () -> Unit) {

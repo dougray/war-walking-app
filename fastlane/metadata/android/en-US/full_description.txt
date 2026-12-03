@@ -3,7 +3,7 @@ WarWalker turns wardriving into a walking habit: scan nearby Wi-Fi and Bluetooth
 HOW IT WORKS
 
 • Tap Start Walk. WarWalker scans Wi-Fi and BLE in the background via a visible foreground-service notification, geotagging every network it sees.
-• Your phone's step sensor tracks live steps during the walk, shown right on the dashboard.
+• With the optional Physical activity permission, your phone's step sensor tracks live steps during the walk, shown right on the dashboard.
 • Stop the walk and WarWalker checks your step count against Health Connect as an anti-cheat measure, then builds a standard WigleWifi CSV and uploads it directly to your WiGLE account.
 • Earn points (steps × access points discovered), build a daily streak, and watch your real WiGLE rank on the Profile tab.
 
@@ -24,4 +24,4 @@ WarWalker is an early release. Time-limited community events ("Turf War") and ne
 
 PERMISSIONS
 
-Location, Wi-Fi, and Bluetooth scanning permissions are used only while a walk is actively running (no background location access). Health Connect access is read-only and used once per walk, purely to verify your step count.
+Location, Wi-Fi, and Bluetooth scanning permissions are used only while a walk is actively running (no background location access). Physical activity (the step counter) is optional and only read during a walk. Health Connect access is read-only and used once per walk, purely to verify your step count.

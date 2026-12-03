@@ -2,6 +2,7 @@ package com.warwalking.app.health
 
 import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.request.ReadRecordsRequest
@@ -24,10 +25,38 @@ class HealthConnectManager(private val context: Context) {
 
     val requiredPermissions = setOf(HealthPermission.getReadPermission(StepsRecord::class))
 
+    /** Optional: heart rate for training analysis (zones, TRIMP). Never gates a walk or its points. */
+    val heartRatePermission = HealthPermission.getReadPermission(HeartRateRecord::class)
+
+    /** What the app asks for in one sheet: steps (anti-cheat) plus optional heart rate. */
+    val requestedPermissions = requiredPermissions + heartRatePermission
+
     suspend fun hasPermissions(): Boolean {
         if (!isAvailable) return false
         val granted = client.permissionController.getGrantedPermissions()
         return granted.containsAll(requiredPermissions)
+    }
+
+    suspend fun hasHeartRatePermission(): Boolean {
+        if (!isAvailable) return false
+        return runCatching { heartRatePermission in client.permissionController.getGrantedPermissions() }.getOrDefault(false)
+    }
+
+    /** Heart-rate samples (from a watch/strap synced to Health Connect) in the walk window; empty if none or not granted. */
+    suspend fun fetchHeartRate(startTime: Instant, endTime: Instant): List<com.warwalking.app.training.HrSample> {
+        if (!hasHeartRatePermission()) return emptyList()
+        return try {
+            val request = ReadRecordsRequest(
+                recordType = HeartRateRecord::class,
+                timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
+            )
+            client.readRecords(request).records.flatMap { r ->
+                r.samples.map { com.warwalking.app.training.HrSample(it.time.toEpochMilli(), it.beatsPerMinute.toInt()) }
+            }.sortedBy { it.timeMs }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
     }
 
     /**

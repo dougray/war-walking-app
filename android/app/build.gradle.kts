@@ -30,8 +30,8 @@ android {
         applicationId = "com.warwalking.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {
@@ -67,6 +67,15 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    testOptions {
+        unitTests.all {
+            // The protocol fixtures stay single-sourced in docs/protocol/fixtures
+            // (shared with the iPhone app and the Pi); tests read them in place.
+            it.systemProperty("warwalker.fixtures", rootProject.file("../docs/protocol/fixtures").absolutePath)
+            it.inputs.dir(rootProject.file("../docs/protocol/fixtures"))
+        }
     }
 
     packaging {
@@ -107,4 +116,8 @@ dependencies {
     ksp(libs.room.compiler)
 
     implementation(libs.security.crypto)
+    implementation(libs.maplibre.android)
+    implementation(libs.browser)
+
+    testImplementation(libs.junit)
 }

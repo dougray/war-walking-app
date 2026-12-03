@@ -24,10 +24,19 @@ class WigleRepository(private val api: WigleApiService = WigleClient.apiService)
         unwrap(api.uploadFile(basicAuth(apiName, apiToken), filePart))
     }
 
+    suspend fun fetchTransactions(apiName: String, apiToken: String): Result<WigleTransactionsResponse> = runCatching {
+        unwrap(api.getTransactions(basicAuth(apiName, apiToken)))
+    }
+
+    suspend fun searchArea(apiName: String, apiToken: String, south: Double, west: Double, north: Double, east: Double): Result<WigleSearchResponse> =
+        runCatching { unwrap(api.searchNetworks(basicAuth(apiName, apiToken), south, north, west, east)) }
+
     private fun basicAuth(apiName: String, apiToken: String): String = Credentials.basic(apiName, apiToken)
 
     private fun <T> unwrap(response: Response<T>): T {
-        if (response.isSuccessful && response.body() != null) return response.body()!!
-        throw Exception("WiGLE error ${response.code()}: ${response.errorBody()?.string()}")
+        val body = response.body()
+        if (response.isSuccessful && body != null) return body
+        // Shown to the user via friendlyWigleMessage(), never verbatim.
+        throw WigleHttpException(response.code(), response.errorBody()?.string())
     }
 }

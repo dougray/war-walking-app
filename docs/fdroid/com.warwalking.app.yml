@@ -20,7 +20,7 @@ Categories:
   - Connectivity
   - Sports & Health
 License: GPL-3.0-or-later
-AuthorName: dougray
+AuthorName: DugCanLift
 SourceCode: https://github.com/dougray/war-walking-app
 IssueTracker: https://github.com/dougray/war-walking-app/issues
 Changelog: https://github.com/dougray/war-walking-app/blob/main/fastlane/metadata/android/en-US/changelogs/%v.txt

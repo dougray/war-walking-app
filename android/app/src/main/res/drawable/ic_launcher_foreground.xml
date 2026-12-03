@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WarWalker launcher foreground (Night Radar): radar scope, green sweep,
+     band-colored blips (2.4 blue, 5 teal, 6 purple, BLE orange, new gold)
+     and a pair of footprints. Everything sits inside the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- scope face -->
+    <path android:pathData="M23,54 a31,31 0 1,0 62,0 a31,31 0 1,0 -62,0" android:fillColor="#0E1D33" />
+    <path android:pathData="M23,54 a31,31 0 1,0 62,0 a31,31 0 1,0 -62,0" android:strokeColor="#3DFFA2" android:strokeAlpha="0.75" android:strokeWidth="1.6" />
+    <path android:pathData="M33,54 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0" android:strokeColor="#3DFFA2" android:strokeAlpha="0.28" android:strokeWidth="1" />
+    <path android:pathData="M43,54 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" android:strokeColor="#3DFFA2" android:strokeAlpha="0.28" android:strokeWidth="1" />
+    <path android:pathData="M23,54 L85,54 M54,23 L54,85" android:strokeColor="#3DFFA2" android:strokeAlpha="0.18" android:strokeWidth="0.8" />
+    <!-- sweep wedge, fading toward its trailing edge -->
+    <path android:pathData="M54,54 L36.79,29.43 A30,30 0 0,1 73.28,31.02 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="36.79" android:startY="29.43"
+                android:endX="73.28" android:endY="31.02"
+                android:startColor="#003DFFA2" android:endColor="#B33DFFA2" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M54,54 L73.28,31.02" android:strokeColor="#3DFFA2" android:strokeWidth="2" android:strokeLineCap="round" />
+    <path android:pathData="M62.30,33.50 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 Z" android:fillColor="#FFD84D" android:fillAlpha="0.25" />
+    <path android:pathData="M64.90,33.50 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 Z" android:fillColor="#FFD84D" />
+    <path android:pathData="M32.10,44.00 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0 Z" android:fillColor="#4DA3FF" android:fillAlpha="0.25" />
+    <path android:pathData="M34.30,44.00 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z" android:fillColor="#4DA3FF" />
+    <path android:pathData="M66.60,64.50 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0 Z" android:fillColor="#2EE6C9" android:fillAlpha="0.25" />
+    <path android:pathData="M68.80,64.50 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z" android:fillColor="#2EE6C9" />
+    <path android:pathData="M40.20,72.00 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0 Z" android:fillColor="#B57BFF" android:fillAlpha="0.25" />
+    <path android:pathData="M42.10,72.00 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" android:fillColor="#B57BFF" />
+    <path android:pathData="M74.10,47.00 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z" android:fillColor="#FF9F43" android:fillAlpha="0.25" />
+    <path android:pathData="M75.80,47.00 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z" android:fillColor="#FF9F43" />
+    <!-- footprints: one step forward -->
+    <group android:rotation="-14" android:pivotX="54" android:pivotY="58">
+        <path android:pathData="M46.50,55.50 a3.0,4.6 0 1,0 6.0,0 a3.0,4.6 0 1,0 -6.0,0 Z M47.20,62.90 a2.3,2.6 0 1,0 4.6,0 a2.3,2.6 0 1,0 -4.6,0 Z" android:fillColor="#EAF2FF" />
+        <path android:pathData="M55.50,49.00 a3.0,4.6 0 1,0 6.0,0 a3.0,4.6 0 1,0 -6.0,0 Z M56.20,56.40 a2.3,2.6 0 1,0 4.6,0 a2.3,2.6 0 1,0 -4.6,0 Z" android:fillColor="#EAF2FF" />
+    </group>
+</vector>

@@ -4,76 +4,158 @@
     <issue
         id="MissingPermission"
         message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="                lastLocation = locationManager.getLastKnownLocation(provider)"
-        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
-            line="278"
-            column="32"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="            locationManager.requestLocationUpdates(provider, 5_000L, 5f, locationListener)"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
-            line="280"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
         errorLine1="            runCatching { bluetoothLeScanner?.stopScan(bleScanCallback) }"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
-            line="298"
+            line="870"
             column="27"/>
     </issue>
 
     <issue
         id="MissingPermission"
         message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="        val results = wifiManager.scanResults"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="            runCatching { bluetoothLeScanner?.stopScan(blePocketCallback) }"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
-            line="305"
-            column="23"/>
+            line="871"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="MissingPermission"
+        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
+        errorLine1="        for (result in wifiManager.scanResults) {"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
+            line="883"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(c).edit().putString(&quot;session&quot;, w.session).putLong(&quot;start&quot;, w.startMs).putString(&quot;csv&quot;, w.csvPath).commit()"
+        errorLine2="                                                                                                                ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="36"
+            column="113"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(c).edit().clear().commit()"
+        errorLine2="                                ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="47"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="    fun setSimulated(c: Context) { prefs(c).edit().putBoolean(&quot;sim&quot;, true).commit() }"
+        errorLine2="                                                                           ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="61"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="    fun clearSimulated(c: Context) { prefs(c).edit().remove(&quot;sim&quot;).commit() }"
+        errorLine2="                                                                   ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="64"
+            column="68"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.Manifest.permission#ACTIVITY_RECOGNITION`"
+        errorLine1="        val stepsDenied = results[Manifest.permission.ACTIVITY_RECOGNITION] == false"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="246"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.Manifest.permission#ACTIVITY_RECOGNITION`"
+        errorLine1="            ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.ACTIVITY_RECOGNITION))"
+        errorLine2="                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="322"
+            column="75"/>
+    </issue>
+
+    <issue
+        id="SuspiciousIndentation"
+        message="Suspicious indentation: This is conditionally executed; expected it to be indented"
+        errorLine1="            it.note(&quot;Walk started (Wi-Fi 2.4: ${scanSettings.scan24GHz}, 5/6: ${scanSettings.scan5GHz}, BLE: ${scanSettings.scanBluetoothLe})&quot;)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
+            line="454"
+            column="13"/>
+        <location
+            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
+            line="453"
+            column="13"
+            message="Previous statement here"/>
+    </issue>
+
+    <issue
+        id="WrongConstant"
+        message="Must be one of: BluetoothStatusCodes.SUCCESS, BluetoothStatusCodes.ERROR_MISSING_BLUETOOTH_CONNECT_PERMISSION, BluetoothStatusCodes.ERROR_PROFILE_SERVICE_NOT_BOUND, BluetoothStatusCodes.ERROR_GATT_WRITE_NOT_ALLOWED, BluetoothStatusCodes.ERROR_GATT_WRITE_REQUEST_BUSY, BluetoothStatusCodes.ERROR_UNKNOWN"
+        errorLine1="                    g.writeCharacteristic(ch, chunk, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothGatt.GATT_SUCCESS"
+        errorLine2="                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/scanner/ScannerLink.kt"
+            line="283"
+            column="105"/>
     </issue>
 
     <issue
         id="AndroidGradlePluginVersion"
-        message="A newer version of Gradle than 9.5.0 is available: 9.9.0"
+        message="A newer version of Gradle than 9.5.0 is available: 9.9.3"
         errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/wrapper/gradle-wrapper.properties"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/wrapper/gradle-wrapper.properties"
             line="3"
             column="17"/>
     </issue>
 
     <issue
         id="AndroidGradlePluginVersion"
-        message="A newer version of com.android.application than 9.3.0 is available: 9.5.1. (There is also a newer version of 9.3.𝑥 available, if upgrading to 9.5.1 is difficult: 9.3.3)"
+        message="A newer version of com.android.application than 9.3.0 is available: 9.5.3. (There is also a newer version of 9.3.𝑥 available, if upgrading to 9.5.3 is difficult: 9.3.3)"
         errorLine1="agp = &quot;9.3.0&quot;"
         errorLine2="      ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="2"
             column="7"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.compose:compose-bom than 2025.01.00 is available: 2026.09.00"
+        message="A newer version of androidx.compose:compose-bom than 2025.01.00 is available: 2026.12.00"
         errorLine1="composeBom = &quot;2025.01.00&quot;"
         errorLine2="             ~~~~~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="6"
             column="14"/>
     </issue>
@@ -84,29 +166,29 @@
         errorLine1="coreKtx = &quot;1.15.0&quot;"
         errorLine2="          ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="7"
             column="11"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.0"
+        message="A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1"
         errorLine1="lifecycle = &quot;2.8.7&quot;"
         errorLine2="            ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="8"
             column="13"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.0"
+        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1"
         errorLine1="lifecycle = &quot;2.8.7&quot;"
         errorLine2="            ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="8"
             column="13"/>
     </issue>
@@ -117,7 +199,7 @@
         errorLine1="activityCompose = &quot;1.9.3&quot;"
         errorLine2="                  ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="9"
             column="19"/>
     </issue>
@@ -128,7 +210,7 @@
         errorLine1="room = &quot;2.8.4&quot;"
         errorLine2="       ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="14"
             column="8"/>
     </issue>
@@ -139,7 +221,7 @@
         errorLine1="room = &quot;2.8.4&quot;"
         errorLine2="       ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="14"
             column="8"/>
     </issue>
@@ -150,18 +232,18 @@
         errorLine1="room = &quot;2.8.4&quot;"
         errorLine2="       ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="14"
             column="8"/>
     </issue>
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.10 is available: 2.4.21"
+        message="A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.10 is available: 2.5.0"
         errorLine1="kotlin = &quot;2.4.10&quot;"
         errorLine2="         ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="3"
             column="10"/>
     </issue>
@@ -172,7 +254,7 @@
         errorLine1="retrofit = &quot;2.11.0&quot;"
         errorLine2="           ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="11"
             column="12"/>
     </issue>
@@ -183,7 +265,7 @@
         errorLine1="retrofit = &quot;2.11.0&quot;"
         errorLine2="           ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="11"
             column="12"/>
     </issue>
@@ -194,7 +276,7 @@
         errorLine1="okhttp = &quot;4.12.0&quot;"
         errorLine2="         ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="12"
             column="10"/>
     </issue>
@@ -205,7 +287,7 @@
         errorLine1="okhttp = &quot;4.12.0&quot;"
         errorLine2="         ~~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="12"
             column="10"/>
     </issue>
@@ -216,9 +298,31 @@
         errorLine1="coroutines = &quot;1.9.0&quot;"
         errorLine2="             ~~~~~~~">
         <location
-            file="$HOME/Projects/.wt/ci-war-walking-app/android/gradle/libs.versions.toml"
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
             line="13"
             column="14"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.maplibre.gl:android-sdk-opengl than 13.7.1 is available: 13.8.0"
+        errorLine1="maplibre = &quot;13.7.1&quot;"
+        errorLine2="           ~~~~~~~~">
+        <location
+            file="$HOME/Projects/.wt/war-walking-public/android/gradle/libs.versions.toml"
+            line="19"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="LogNotTimber"
+        message="Using &apos;Log&apos; instead of &apos;Timber&apos;"
+        errorLine1="            runCatching { run(context.applicationContext) }.onFailure { Log.w(TAG, &quot;repair failed&quot;, it) }"
+        errorLine2="                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/SimulatedRepair.kt"
+            line="29"
+            column="73"/>
     </issue>
 
     <issue
@@ -235,7 +339,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/ui/CredentialViewModel.kt"
-            line="17"
+            line="18"
             column="5"/>
     </issue>
 
@@ -246,26 +350,459 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/ui/ProfileViewModel.kt"
-            line="24"
+            line="25"
             column="5"/>
     </issue>
 
     <issue
-        id="UnusedResources"
-        message="The resource `R.mipmap.ic_launcher_round` appears to be unused">
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(c).edit().putString(&quot;session&quot;, w.session).putLong(&quot;start&quot;, w.startMs).putString(&quot;csv&quot;, w.csvPath).commit()"
+        errorLine2="        ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/mipmap-hdpi/ic_launcher_round.png"/>
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="36"
+            column="9"/>
     </issue>
 
     <issue
-        id="MonochromeLauncherIcon"
-        message="The application adaptive icon is missing a monochrome tag"
-        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
-        errorLine2="^">
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(c).edit().clear().commit()"
+        errorLine2="        ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
-            line="2"
-            column="1"/>
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="47"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="    fun setSimulated(c: Context) { prefs(c).edit().putBoolean(&quot;sim&quot;, true).commit() }"
+        errorLine2="                                   ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="61"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="    fun clearSimulated(c: Context) { prefs(c).edit().remove(&quot;sim&quot;).commit() }"
+        errorLine2="                                     ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/ActiveWalk.kt"
+            line="64"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        walkPrefs.edit().putBoolean(KEY_STEPS_ASKED, true).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="323"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                walkPrefs.edit().putBoolean(KEY_STEPS_ASKED, true).apply()"
+        errorLine2="                ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="367"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                    walkPrefs.edit().putBoolean(KEY_STEPS_ASKED, true).apply()"
+        errorLine2="                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="381"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                    walkPrefs.edit().putBoolean(KEY_STEPS_ASKED, true).apply()"
+        errorLine2="                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/MainActivity.kt"
+            line="388"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/map/MapPrefs.kt"
+            line="48"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="            .foregroundLoadColor(android.graphics.Color.parseColor(&quot;#0A1222&quot;))"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/MapViews.kt"
+            line="43"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://pocketnomad.us&quot;))) } }) { Text(&quot;Pocket Nomad&quot;) }"
+        errorLine2="                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/NewSettingsSections.kt"
+            line="229"
+            column="99"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            TextButton(onClick = { dismissed = true; prefs.edit().putBoolean(&quot;pocketnomad.dismissed&quot;, true).apply() }) { Text(&quot;Not interested&quot;) }"
+        errorLine2="                                                     ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/NewSettingsSections.kt"
+            line="230"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://www.strava.com/settings/api&quot;))) }"
+        errorLine2="                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/NewSettingsSections.kt"
+            line="259"
+            column="72"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(&quot;https://wigle.net/stats#userstats&quot;))"
+        errorLine2="                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/ProfileScreen.kt"
+            line="236"
+            column="98"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="private fun color(hex: String) = android.graphics.Color.parseColor(hex)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RadarMap.kt"
+            line="272"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RadarMap.kt"
+            line="347"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        if (prefs.getString(&quot;wigle_day&quot;, null) != today) prefs.edit().putString(&quot;wigle_day&quot;, today).putInt(&quot;wigle_used&quot;, 0).apply()"
+        errorLine2="                                                         ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/routes/RoutesRepository.kt"
+            line="134"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs.edit().putInt(&quot;wigle_used&quot;, if (all) WIGLE_DAILY_BUDGET else prefs.getInt(&quot;wigle_used&quot;, 0) + 1).apply()"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/routes/RoutesRepository.kt"
+            line="139"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="        PropertyFactory.lineColor(Expression.match(Expression.get(&quot;s&quot;), Expression.color(android.graphics.Color.parseColor(COLOR_FRESH)),"
+        errorLine2="                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="148"
+            column="90"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="            Expression.stop(&quot;scanned&quot;, Expression.color(android.graphics.Color.parseColor(COLOR_SCANNED))))),"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="149"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="        PropertyFactory.lineColor(android.graphics.Color.parseColor(COLOR_ROUTE)),"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="155"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="        PropertyFactory.circleColor(android.graphics.Color.parseColor(&quot;#36D6FF&quot;)),"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="162"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="        PropertyFactory.circleStrokeColor(android.graphics.Color.parseColor(&quot;#EAF2FF&quot;)),"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="163"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="                .background(androidx.compose.ui.graphics.Color(android.graphics.Color.parseColor(hex)))"
+        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/RoutesScreen.kt"
+            line="191"
+            column="64"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ScanSettingsStore.kt"
+            line="62"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(&quot;miles&quot;, miles).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/scanner/ScannerPrefs.kt"
+            line="21"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().putString(KEY_ADDRESS, scanner.address).putString(KEY_NAME, scanner.name).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/scanner/ScannerPrefs.kt"
+            line="74"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().remove(KEY_ADDRESS).remove(KEY_NAME).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/scanner/ScannerPrefs.kt"
+            line="80"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/scanner/ScannerPrefs.kt"
+            line="104"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    fun authorizeUri(clientId: String, state: String): Uri = Uri.parse(AUTHORIZE).buildUpon()"
+        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaClient.kt"
+            line="50"
+            column="62"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().putString(KEY_CLIENT_ID, clientId.trim()).putString(KEY_CLIENT_SECRET, clientSecret.trim()).apply {"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="69"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().putString(KEY_SPORT, sport).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="77"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="82"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().putString(KEY_STATE, state).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="93"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        return p.getString(KEY_STATE, null).also { p.edit().remove(KEY_STATE).apply() }"
+        errorLine2="                                                   ~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="99"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().remove(KEY_ACCESS).remove(KEY_REFRESH).remove(KEY_EXPIRES_AT).remove(KEY_ATHLETE).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="103"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(context).edit().clear().apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/strava/StravaStore.kt"
+            line="108"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        errorLine1="            PropertyFactory.lineColor(android.graphics.Color.parseColor(NightRadar.MAP_ROUTE)),"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/TrainingScreen.kt"
+            line="311"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/TrainingViewModel.kt"
+            line="78"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://wigle.net/uploads&quot;)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))"
+        errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/ui/WalkDetail.kt"
+            line="368"
+            column="70"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SparseArray.isNotEmpty` instead?"
+        errorLine1="        val mfr = result.scanRecord?.manufacturerSpecificData?.takeIf { it.size() > 0 }?.keyAt(0)"
+        errorLine2="                                                                        ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/warwalking/app/service/WarWalkingService.kt"
+            line="901"
+            column="73"/>
     </issue>
 
     <issue
@@ -275,7 +812,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/WigleCredentialStore.kt"
-            line="29"
+            line="42"
             column="9"/>
     </issue>
 
@@ -286,7 +823,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/warwalking/app/WigleCredentialStore.kt"
-            line="46"
+            line="60"
             column="9"/>
     </issue>
 

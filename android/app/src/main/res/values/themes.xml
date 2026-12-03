@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Compose draws the real (monochrome CRT) theme once content loads; this
+    <!-- Compose draws the real (Night Radar) theme once content loads; this
          only covers the brief platform window before that, so it should match
          Theme.kt's background instead of flashing white on cold start. -->
     <style name="Theme.WarWalking" parent="android:Theme.Material.NoActionBar">

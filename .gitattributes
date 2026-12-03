@@ -1,0 +1,4 @@
+/.forgejo export-ignore
+/docs/superpowers export-ignore
+/RELEASE.md export-ignore
+/.gitleaksignore export-ignore

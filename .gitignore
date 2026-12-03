@@ -25,3 +25,7 @@ android/app/debug/
 
 # --- OS ---
 .DS_Store
+.superpowers/
+
+# --- Personal strings for the export check (never committed) ---
+private/

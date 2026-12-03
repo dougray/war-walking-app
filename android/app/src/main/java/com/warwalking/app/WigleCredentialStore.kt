@@ -1,8 +1,10 @@
 package com.warwalking.app
 
 import android.content.Context
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Encrypted on-device storage for the researcher's real WiGLE API Name/Token.
@@ -10,6 +12,10 @@ import androidx.security.crypto.MasterKey
  * is the identity - so this replaces the old numeric backend user_id store
  * with the actual credentials, which is why it's worth the extra step of
  * EncryptedSharedPreferences instead of plain prefs.
+ *
+ * Building the MasterKey + EncryptedSharedPreferences does Keystore work, so
+ * the instance is created once per process and reused rather than rebuilt on
+ * every read (which used to happen during composition on the main thread).
  */
 object WigleCredentialStore {
     private const val PREFS_FILE = "wigle_credentials"
@@ -17,13 +23,20 @@ object WigleCredentialStore {
     private const val KEY_API_TOKEN = "api_token"
     private const val KEY_USERNAME = "username" // cached from the profile check, display only
 
-    private fun prefs(context: Context) = EncryptedSharedPreferences.create(
-        context,
-        PREFS_FILE,
-        MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-    )
+    @Volatile private var cached: SharedPreferences? = null
+
+    private val _signedIn = MutableStateFlow<Boolean?>(null)
+
+    private fun prefs(context: Context): SharedPreferences =
+        cached ?: synchronized(this) {
+            cached ?: SecurePrefs.open(context, PREFS_FILE).also { cached = it }
+        }
+
+    /** Whether usable credentials are saved; null until first read. */
+    fun signedIn(context: Context): StateFlow<Boolean?> {
+        if (_signedIn.value == null) _signedIn.value = hasCredentials(context)
+        return _signedIn.asStateFlow()
+    }
 
     fun save(context: Context, apiName: String, apiToken: String, username: String?) {
         prefs(context).edit()
@@ -31,6 +44,7 @@ object WigleCredentialStore {
             .putString(KEY_API_TOKEN, apiToken)
             .putString(KEY_USERNAME, username)
             .apply()
+        _signedIn.value = hasCredentials(context)
     }
 
     fun getApiName(context: Context): String? = prefs(context).getString(KEY_API_NAME, null)
@@ -44,5 +58,6 @@ object WigleCredentialStore {
 
     fun clear(context: Context) {
         prefs(context).edit().clear().apply()
+        _signedIn.value = false
     }
 }

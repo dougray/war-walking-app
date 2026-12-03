@@ -1,0 +1,55 @@
+BSS a4:2b:b0:5e:11:02(on wlan0)
+	last seen: 5631.180s [boottime]
+	TSF: 2371625412 usec (0d, 00:39:31)
+	freq: 2437
+	beacon interval: 100 TUs
+	capability: ESS ShortPreamble ShortSlotTime (0x0421)
+	signal: -52.00 dBm
+	last seen: 180 ms ago
+	Information elements from Probe Response frame:
+	SSID: HEB-Guest
+	Supported rates: 6.0* 9.0 12.0* 18.0 24.0* 36.0 48.0 54.0 
+	DS Parameter set: channel 6
+	HT capabilities:
+		Capabilities: 0x1ef
+			RX LDPC
+			HT20/HT40
+	HT operation:
+		 * primary channel: 6
+BSS 3c:37:86:aa:10:4f(on wlan0)
+	last seen: 5631.180s [boottime]
+	TSF: 2371625412 usec (0d, 00:39:31)
+	freq: 2412
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -60.00 dBm
+	last seen: 180 ms ago
+	Information elements from Probe Response frame:
+	SSID: NETGEAR42
+	Supported rates: 6.0* 9.0 12.0* 18.0 24.0* 36.0 48.0 54.0 
+	DS Parameter set: channel 1
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	WPS:	 * Version: 1.0
+		 * Wi-Fi Protected Setup State: 2 (Configured)
+		 * Manufacturer: Broadcom
+BSS de:ad:be:ef:00:01(on wlan0)
+	last seen: 5631.180s [boottime]
+	TSF: 2371625412 usec (0d, 00:39:31)
+	freq: 2427
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -77.00 dBm
+	last seen: 180 ms ago
+	Information elements from Probe Response frame:
+	SSID: DIRECT-roku-123
+	Supported rates: 6.0* 9.0 12.0* 18.0 24.0* 36.0 48.0 54.0 
+	DS Parameter set: channel 4
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)

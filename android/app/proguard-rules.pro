@@ -13,3 +13,6 @@
 
 # Room entities/DAOs - annotation-processed at compile time, keep them intact.
 -keep class com.warwalking.app.data.** { *; }
+
+# Strava token/upload replies are Gson-mapped by field name.
+-keep class com.warwalking.app.strava.StravaApi$* { *; }
