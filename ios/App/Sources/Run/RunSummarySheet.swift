@@ -115,7 +115,7 @@ struct WigleUploadPanel: View {
             VStack(alignment: .leading, spacing: 10) {
                 switch state {
                 case .simulated:
-                    row("testtube.2", Theme.amber, "Simulated run", "It used the Mac stand-in's made-up networks, so it won't upload to WiGLE.")
+                    row("testtube.2", Theme.amber, "Simulated run", "It used a simulated scanner's made-up networks, so it never goes to WiGLE, Strava or Apple Health.")
                 case .nothingToUpload:
                     row("minus.circle", Theme.textSecondary, "Nothing to upload", "No networks with a location were logged on this run.")
                 case .uploading(let p):

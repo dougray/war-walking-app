@@ -37,7 +37,7 @@ struct TrainingView: View {
         }
         .wwScreen()
         .navigationTitle("Training")
-        .task(id: runs.count) { await model.load(runs: runs, demo: isDemo) }
+        .task(id: runs.count) { await model.load(runs: runs.filter { !$0.simulated }, demo: isDemo) }
         .onAppear {
             maxHrText = "\(model.profile.maxHr)"
             restHrText = "\(model.profile.restHr)"

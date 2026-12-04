@@ -17,10 +17,11 @@ struct SettingsView: View {
                     if scanner.isPaired {
                         Button("Forget this scanner", role: .destructive) { scanner.forget() }
                     }
+                    DemoScannerButton()
                 } header: {
                     IconHeader(title: "Scanner", symbol: "antenna.radiowaves.left.and.right", color: Color(hex: 0x14B87A))
                 } footer: {
-                    Text("Your WarWalker scanner does the radio work (Wi-Fi 2.4/5/6 GHz and Bluetooth). Pair it once; the phone reconnects on its own, even while locked.")
+                    Text("Your WarWalker scanner does the radio work (Wi-Fi 2.4/5/6 GHz and Bluetooth). Pair it once; the phone reconnects on its own, even while locked. No scanner? The demo scanner walks a made-up route with made-up networks so you can see how a run works; its runs are marked Simulated and never uploaded or counted.")
                 }
 
                 .wwRows()
@@ -137,7 +138,7 @@ struct ScannerPairingView: View {
                     }
                 }
             } footer: {
-                Text("Turn the scanner on and keep it close. Testing without the Pi? Run the WarWalker Scanner (Mac) app; it shows up here the same way.")
+                Text("Turn the scanner on and keep it close. No Pi yet? Go back and tap Try a demo scanner, or run the WarWalker Scanner (Mac) app; it shows up here the same way.")
             }
             .wwRows()
         }
@@ -334,5 +335,21 @@ struct GPSSettingsSection: View {
             Text("Each network gets the location of the GPS you pick: Most accurate uses whichever fix is tighter at that moment; Scanner or Phone uses that one whenever it has a fix, and the other fills gaps. Degrees + minutes matches the scanner's screen.")
         }
         .onChange(of: settings.gpsPreference) { _, p in RunEngine.shared.pushGPSPreference(p) }
+    }
+}
+
+/// Settings > Scanner: connect or disconnect the built-in demo scanner.
+struct DemoScannerButton: View {
+    @Environment(ScannerManager.self) private var scanner
+    @Environment(RunEngine.self) private var engine
+
+    var body: some View {
+        if scanner.demoActive {
+            Button("Stop demo", systemImage: "stop.circle") { scanner.stopDemo() }
+                .foregroundStyle(Theme.amber)
+        } else {
+            Button("Try a demo scanner", systemImage: "testtube.2") { scanner.startDemo() }
+                .disabled(engine.phase != .idle)
+        }
     }
 }

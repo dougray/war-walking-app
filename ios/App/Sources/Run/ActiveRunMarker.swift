@@ -12,10 +12,13 @@ enum ActiveRunMarker {
     struct Marker: Codable, Equatable {
         var session: String
         var startedAt: Date
+        /// The run uses a simulated scanner (it stays Simulated if iOS closes the app mid-run).
+        var simulated: Bool?
     }
 
-    static func save(session: String, startedAt: Date, defaults: UserDefaults = .standard) {
-        defaults.set(try? JSONEncoder().encode(Marker(session: session, startedAt: startedAt)), forKey: key)
+    static func save(session: String, startedAt: Date, simulated: Bool = false, defaults: UserDefaults = .standard) {
+        defaults.set(try? JSONEncoder().encode(Marker(session: session, startedAt: startedAt, simulated: simulated ? true : nil)),
+                     forKey: key)
     }
 
     static func load(defaults: UserDefaults = .standard) -> Marker? {

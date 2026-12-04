@@ -40,7 +40,18 @@ struct WarWalkerApp: App {
                 .environment(LocationTracker.shared)
                 .preferredColorScheme(.dark)
                 .tint(Theme.green)
-                .task { if DemoRun.isActive { DemoRun.start(engine: RunEngine.shared, container: container) } }
+                .task {
+                    if DemoRun.isActive { DemoRun.start(engine: RunEngine.shared, container: container) }
+                    // Screen recordings: `-WWDemoScanner` connects the built-in demo scanner at launch.
+                    // Add `-WWStartRun` to start a run a moment later (hands-free recordings).
+                    if ProcessInfo.processInfo.arguments.contains("-WWDemoScanner") {
+                        ScannerManager.shared.startDemo()
+                        if ProcessInfo.processInfo.arguments.contains("-WWStartRun") {
+                            try? await Task.sleep(nanoseconds: 3_000_000_000)
+                            RunEngine.shared.start()
+                        }
+                    }
+                }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
                     // The phone was unlocked: read the steps of runs saved while Health was locked.
                     Task { @MainActor in await StepVerifier.shared.recheckPending(context: container.mainContext) }

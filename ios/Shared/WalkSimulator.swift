@@ -12,7 +12,7 @@ struct SplitMix64: RandomNumberGenerator {
     }
 }
 
-/// "Simulate walk": moves along a fake block loop around downtown Austin
+/// "Simulate walk" (Mac stand-in) and the iPhone's built-in demo scanner: moves along a fake block loop around downtown Austin
 /// (30.2672, -97.7431) at running pace and invents plausible 2.4 / 5 / 6 GHz
 /// access points and BLE devices along it. Every MAC it invents has the
 /// locally-administered bit set, and the scanner marks itself `sim: true`, so

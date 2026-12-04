@@ -3,7 +3,9 @@ import SwiftData
 import Charts
 
 struct ProfileView: View {
-    @Query(sort: \RunRecord.endTime, order: .reverse) private var runs: [RunRecord]
+    @Query(sort: \RunRecord.endTime, order: .reverse) private var allRuns: [RunRecord]
+    /// Simulated runs (demo scanner, Mac stand-in) never count in streaks, points or totals.
+    private var runs: [RunRecord] { allRuns.filter { !$0.simulated } }
     @Environment(AppSettings.self) private var settings
 
     enum WigleState {

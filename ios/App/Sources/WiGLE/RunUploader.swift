@@ -31,7 +31,7 @@ enum UploadOutcome: Equatable {
         case .noCredentials:
             return "Run saved. Its scan data is kept on this phone - add your WiGLE API keys in Settings, then upload it from History."
         case .noScanFile: return "Run saved, but its scan file is missing, so it can't be uploaded."
-        case .simulated: return "Run saved. It used simulated networks from the Mac stand-in, so it is never uploaded to WiGLE."
+        case .simulated: return "Run saved. It used made-up networks from a simulated scanner, so it is never uploaded to WiGLE or Strava."
         case .waitingForWiFi: return "Run saved. It uploads to WiGLE when the phone is on Wi-Fi (Settings > WiGLE)."
         case .failed(let m):
             return "Run saved, but the WiGLE upload didn't go through. \(m) The scan data is kept; retry from History."

@@ -41,6 +41,7 @@ struct StravaUploader {
     static let pollAttempts = 15
 
     func upload(_ run: RunRecord, context: ModelContext) async -> StravaOutcome {
+        if let refused = Self.refusal(for: run) { return refused }
         guard StravaStore.isConnected else { return StravaOutcome(ok: false, message: "Strava isn't connected.") }
         if run.stravaActivityId != nil { return StravaOutcome(ok: true, message: "Already on Strava.") }
         let track = run.track.sorted { $0.timestamp < $1.timestamp }
@@ -80,6 +81,11 @@ struct StravaUploader {
         } catch {
             return record(run, activity: nil, error: "Strava upload failed.", retry: true, context: context)
         }
+    }
+
+    /// Runs Strava must never get, whatever the settings (checked before anything else).
+    static func refusal(for run: RunRecord) -> StravaOutcome? {
+        run.simulated ? StravaOutcome(ok: false, message: "Simulated runs are never sent to Strava.") : nil
     }
 
     private func finish(_ run: RunRecord, _ r: StravaAPI.UploadResponse, context: ModelContext) -> StravaOutcome {
@@ -183,7 +189,9 @@ struct StravaRunSection: View {
     @State private var message: String?
 
     var body: some View {
-        if StravaStore.isConnected || run.stravaActivityId != nil {
+        if run.simulated {
+            EmptyView()
+        } else if StravaStore.isConnected || run.stravaActivityId != nil {
             Section("Strava") {
                 if let id = run.stravaActivityId {
                     Link(destination: URL(string: "https://www.strava.com/activities/\(id)")!) {

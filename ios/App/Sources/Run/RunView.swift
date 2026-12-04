@@ -13,6 +13,7 @@ struct RunView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    if scanner.demoActive { DemoScannerBanner() }
                     hero
                     startStopButton
                     LiveMapCard(model: mapModel)
@@ -351,5 +352,29 @@ struct LiveNetworkRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(network.name.isEmpty ? "Hidden network" : network.name), \(network.band.label), \(network.isNewToYou ? "new to you, " : "")\(network.rssi) dBm")
+    }
+}
+
+/// Run tab, while the built-in demo scanner is connected.
+struct DemoScannerBanner: View {
+    @Environment(ScannerManager.self) private var scanner
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "testtube.2").font(.headline).foregroundStyle(Theme.amber)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Demo scanner: made-up networks").font(.subheadline.weight(.bold)).foregroundStyle(Theme.text)
+                Text("Runs are marked Simulated and never uploaded.").font(.caption).foregroundStyle(Theme.textSecondary)
+            }
+            Spacer(minLength: 6)
+            Button("Stop demo") { scanner.stopDemo() }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.bordered)
+                .tint(Theme.amber)
+        }
+        .padding(12)
+        .background(Theme.amber.opacity(0.14), in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous).strokeBorder(Theme.amber.opacity(0.5), lineWidth: 1))
+        .accessibilityElement(children: .combine)
     }
 }

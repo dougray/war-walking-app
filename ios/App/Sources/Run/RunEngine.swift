@@ -21,8 +21,15 @@ final class RunEngine {
     private(set) var track = TrackMath()
     private(set) var liveSteps: Int?
     private(set) var lastFix: PhoneFix?
+    /// Sticky for the run: once a scanner says `hello.sim` (the Mac stand-in's
+    /// walk or the built-in demo scanner), the whole run is Simulated.
     private(set) var simulatedScanner = false {
-        didSet { accumulator?.simulated = simulatedScanner }
+        didSet {
+            accumulator?.simulated = simulatedScanner
+            if simulatedScanner, !oldValue, phase == .running, let s = sessionName, let t = startedAt {
+                ActiveRunMarker.save(session: s, startedAt: t, simulated: true)
+            }
+        }
     }
     private(set) var marks = 0
     /// End-of-run sentence (Android's result message), shown on the Run tab.
@@ -186,7 +193,7 @@ final class RunEngine {
         statsTicks = 0
         lastScannerLinked = nil
         lastScannerGPS = nil
-        simulatedScanner = scanner.hello?.sim == true
+        simulatedScanner = scanner.hello?.sim == true || (resumed && ActiveRunMarker.load()?.simulated == true)
         var acc = RunAccumulator(knownBefore: loadKnownKeys())
         acc.enabledBands = settings.enabledBands
         acc.gpsPreference = settings.gpsPreference
@@ -217,7 +224,7 @@ final class RunEngine {
             RunLog.note("run started" + (scanner.isReady ? " · scanner linked" : " · scanner not linked") +
                         " · location \(location.authorization.logText)")
         }
-        ActiveRunMarker.save(session: name, startedAt: start)
+        ActiveRunMarker.save(session: name, startedAt: start, simulated: simulatedScanner)
         trackSidecar = ActiveRunMarker.openFixLog(session: name, truncate: !resumed)
         seqSidecar = ActiveRunMarker.openSeqLog(session: name, truncate: !resumed)
         needsAppOpen = Self.backgroundStartLacksGPS(authorization: location.authorization,
@@ -672,5 +679,9 @@ extension RunEngine {
         guard phase == .running, DemoRun.isActive else { return }
         startedAt = startedAt?.addingTimeInterval(-seconds)
         liveSteps = steps
+        // DemoRun feeds rows straight in, with no scanner to agree a session with:
+        // treat the run's own session as agreed so `handle` accepts them.
+        scannerSession = sessionName
+        awaitingSession = false
     }
 }

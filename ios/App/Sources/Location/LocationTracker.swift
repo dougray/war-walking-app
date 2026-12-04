@@ -18,6 +18,9 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private var previewers = 0
     /// Called on the main queue for every new fix while tracking.
     @ObservationIgnored var onFix: ((CLLocation) -> Void)?
+    /// The demo scanner is on: positions come from its simulated walk, and the
+    /// real GPS is ignored (so the map moves indoors and nothing mixes the two).
+    private(set) var usesSimulatedFixes = false
 
     override init() {
         authorization = manager.authorizationStatus
@@ -66,6 +69,22 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
         self.heading = heading
     }
 
+    /// Demo scanner on/off. Turning it off forgets the made-up position.
+    func useSimulatedFixes(_ on: Bool) {
+        guard on != usesSimulatedFixes else { return }
+        usesSimulatedFixes = on
+        latest = nil
+        heading = nil
+    }
+
+    /// A fix from the demo scanner's walk (only while `usesSimulatedFixes`).
+    func feedSimulated(_ loc: CLLocation, heading: Double?) {
+        guard usesSimulatedFixes else { return }
+        latest = loc
+        self.heading = heading
+        if isTracking { onFix?(loc) }
+    }
+
     func start() {
         requestPermission()
         isTracking = true
@@ -90,7 +109,7 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
-        guard newHeading.headingAccuracy >= 0 else { return }
+        guard !usesSimulatedFixes, newHeading.headingAccuracy >= 0 else { return }
         let h = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
         // Only notice turns of 5 degrees or more, so views don't redraw on every jitter.
         if let old = heading, abs(((h - old + 540).truncatingRemainder(dividingBy: 360)) - 180) < 5 { return }
@@ -108,6 +127,7 @@ final class LocationTracker: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard !usesSimulatedFixes else { return }
         for loc in locations where loc.horizontalAccuracy >= 0 {
             latest = loc
             if isTracking { onFix?(loc) }

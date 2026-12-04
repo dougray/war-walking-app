@@ -70,14 +70,23 @@ final class ScannerManager: NSObject {
     @ObservationIgnored private var notifying = false
     @ObservationIgnored private var readyFired = false
     @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private let location: LocationTracker
+
+    /// The built-in demo scanner is connected (Settings > Scanner > Try a demo scanner).
+    private(set) var demoActive = false
+    @ObservationIgnored private var demoCore: DemoScannerCore?
+    @ObservationIgnored private var demoTimer: Timer?
+    @ObservationIgnored private var demoCommands = LineAssembler()
+    @ObservationIgnored private var demoTicks = 0
 
     private let serviceUUID = CBUUID(string: ScannerUUID.service)
     private let eventsUUID = CBUUID(string: ScannerUUID.events)
     private let commandsUUID = CBUUID(string: ScannerUUID.commands)
     private let infoUUID = CBUUID(string: ScannerUUID.info)
 
-    init(settings: AppSettings = .shared) {
+    init(settings: AppSettings = .shared, location: LocationTracker = .shared) {
         self.settings = settings
+        self.location = location
         super.init()
         central = CBCentralManager(delegate: self, queue: .main, options: [
             CBCentralManagerOptionRestoreIdentifierKey: Self.restoreIdentifier,
@@ -97,7 +106,7 @@ final class ScannerManager: NSObject {
     // MARK: Pairing
 
     func startSearching() {
-        guard central.state == .poweredOn else { return }
+        guard !demoActive, central.state == .poweredOn else { return }
         discovered.removeAll()
         state = .searching
         central.scanForPeripherals(withServices: [serviceUUID],
@@ -110,6 +119,7 @@ final class ScannerManager: NSObject {
     }
 
     func pair(_ id: UUID) {
+        if demoActive { stopDemo() }
         central.stopScan()
         guard let p = peripherals[id] ?? central.retrievePeripherals(withIdentifiers: [id]).first else { return }
         if let old = peripheral, old.identifier != id { central.cancelPeripheralConnection(old) }
@@ -119,6 +129,7 @@ final class ScannerManager: NSObject {
     }
 
     func forget() {
+        if demoActive { stopDemo() }
         if let p = peripheral { central.cancelPeripheralConnection(p) }
         peripheral = nil
         settings.pairedScannerID = nil
@@ -128,6 +139,7 @@ final class ScannerManager: NSObject {
     }
 
     private func reconnectPaired() {
+        guard !demoActive else { return }
         guard let id = settings.pairedScannerID else { state = .idle; return }
         if let p = peripheral, p.identifier == id, p.state == .connected {
             didConnect(p)
@@ -187,6 +199,7 @@ final class ScannerManager: NSObject {
     /// Sends several commands; short ones share a write.
     @discardableResult
     func send(_ commands: [ScannerCommand]) -> Bool {
+        if demoActive { return sendToDemo(commands) }
         guard state == .ready, let p = peripheral, let c = commandsChar else { return false }
         let payloads = commands.compactMap { try? ProtocolJSON.encode($0) }
         let chunks = LineFraming.frame(payloads, maxChunk: writeChunkSize)
@@ -225,8 +238,102 @@ final class ScannerManager: NSObject {
     }
 }
 
+// MARK: - Demo scanner
+
+extension ScannerManager {
+    /// Connects the built-in demo scanner (no Bluetooth needed). A paired Pi stays
+    /// paired; its link is let go until `stopDemo()`. While the demo is on, the
+    /// phone's GPS follows the demo walk, so the map moves even indoors.
+    /// `tickInterval` is real seconds per simulated second (tests run it faster).
+    func startDemo(tickInterval: TimeInterval = 1) {
+        guard !demoActive else { return }
+        central.stopScan()
+        if let p = peripheral { central.cancelPeripheralConnection(p) }
+        let wasReady = readyFired
+        resetLink()
+        if wasReady { onDisconnect?() }
+        demoActive = true
+        let core = DemoScannerCore()
+        demoCore = core
+        demoTicks = 0
+        demoCommands.reset()
+        hello = core.hello
+        lastStatus = nil
+        lastStatusAt = nil
+        connectedName = DemoScannerCore.displayName
+        location.useSimulatedFixes(true)
+        location.feedSimulated(core.location(at: Date()), heading: core.simulator.course)
+        state = .ready
+        readyFired = true
+        deliverDemo([.hello(core.hello)]) // a real scanner sends hello when the phone subscribes
+        onReady?(hello)
+        demoTimer = Timer.scheduledTimer(withTimeInterval: tickInterval, repeats: true) { [weak self] _ in
+            self?.demoTick()
+        }
+    }
+
+    /// Disconnects the demo scanner and goes back to the paired Pi (if any).
+    func stopDemo() {
+        guard demoActive else { return }
+        demoTimer?.invalidate()
+        demoTimer = nil
+        demoCore = nil
+        demoActive = false
+        location.useSimulatedFixes(false)
+        resetLink()
+        hello = nil
+        lastStatus = nil
+        lastStatusAt = nil
+        onDisconnect?()
+        switch central.state {
+        case .poweredOn: reconnectPaired()
+        case .poweredOff: state = .bluetoothOff
+        case .unauthorized: state = .unauthorized
+        default: state = .unsupported
+        }
+    }
+
+    private func demoTick() {
+        guard demoActive, var core = demoCore else { return }
+        demoTicks += 1
+        let now = Date()
+        var events = core.tick(seconds: 1, now: now)
+        if demoTicks % 2 == 0 { events.append(core.status(now: now)) }
+        demoCore = core
+        location.feedSimulated(core.location(at: now), heading: core.simulator.course)
+        deliverDemo(events)
+    }
+
+    /// Phone -> demo scanner: the same framing a Bluetooth write uses, decoded on the scanner's side.
+    private func sendToDemo(_ commands: [ScannerCommand]) -> Bool {
+        let payloads = commands.compactMap { try? ProtocolJSON.encode($0) }
+        var replies: [ScannerEvent] = []
+        for chunk in LineFraming.frame(payloads, maxChunk: 182) {
+            for line in demoCommands.append(chunk) {
+                guard let cmd = try? ProtocolJSON.decodeCommand(line), var core = demoCore else { continue }
+                replies += core.handle(cmd)
+                demoCore = core
+            }
+        }
+        deliverDemo(replies)
+        return true
+    }
+
+    /// Demo scanner -> phone, as framed notifications, a moment later (like the radio link).
+    private func deliverDemo(_ events: [ScannerEvent]) {
+        guard !events.isEmpty else { return }
+        let lines: [Data] = events.compactMap { try? ProtocolJSON.encode($0) }
+        let chunks = LineFraming.frame(lines, maxChunk: 182)
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.demoActive else { return }
+            chunks.forEach { self.handleEventBytes($0) }
+        }
+    }
+}
+
 extension ScannerManager: CBCentralManagerDelegate {
     func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        guard !demoActive else { return } // the demo scanner needs no Bluetooth
         switch central.state {
         case .poweredOn: reconnectPaired()
         case .poweredOff: state = .bluetoothOff; resetLink()
@@ -257,16 +364,18 @@ extension ScannerManager: CBCentralManagerDelegate {
     }
 
     func centralManager(_ central: CBCentralManager, didConnect p: CBPeripheral) {
+        if demoActive { central.cancelPeripheralConnection(p); return }
         resetLink()
         didConnect(p)
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect p: CBPeripheral, error: Error?) {
-        guard p.identifier == settings.pairedScannerID else { return }
+        guard !demoActive, p.identifier == settings.pairedScannerID else { return }
         connect(p)
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) {
+        guard !demoActive else { return } // the real scanner was let go for the demo; Stop demo reconnects it
         let wasReady = readyFired
         resetLink()
         if wasReady { onDisconnect?() }
@@ -280,7 +389,7 @@ extension ScannerManager: CBCentralManagerDelegate {
 
 extension ScannerManager: CBPeripheralDelegate {
     func peripheral(_ p: CBPeripheral, didDiscoverServices error: Error?) {
-        guard let s = p.services?.first(where: { $0.uuid == serviceUUID }) else { return }
+        guard !demoActive, let s = p.services?.first(where: { $0.uuid == serviceUUID }) else { return }
         p.discoverCharacteristics([eventsUUID, commandsUUID, infoUUID], for: s)
     }
 
@@ -298,12 +407,13 @@ extension ScannerManager: CBPeripheralDelegate {
     }
 
     func peripheral(_ p: CBPeripheral, didUpdateNotificationStateFor c: CBCharacteristic, error: Error?) {
-        guard c.uuid == eventsUUID else { return }
+        guard !demoActive, c.uuid == eventsUUID else { return }
         notifying = c.isNotifying && error == nil
         fireReadyIfComplete()
     }
 
     func peripheral(_ p: CBPeripheral, didUpdateValueFor c: CBCharacteristic, error: Error?) {
+        guard !demoActive else { return }
         if c.uuid == infoUUID {
             // A failed read must not leave the previous connection's hello (its
             // session decides replay vs rollover): nil means "unknown, roll over".
@@ -325,6 +435,7 @@ extension ScannerManager: CBPeripheralDelegate {
     }
 
     func peripheral(_ p: CBPeripheral, didModifyServices invalidatedServices: [CBService]) {
+        guard !demoActive else { return }
         resetLink()
         p.discoverServices([serviceUUID])
     }
