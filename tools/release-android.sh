@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build signed Android release APKs for a GitHub Release (and IzzyOnDroid).
+# Build signed Android release APKs for a GitHub Release.
 #
 #   tools/release-android.sh
 #
@@ -35,6 +35,6 @@ done
 
 cat <<EOF
 
-Publish (not a pre-release, so IzzyOnDroid picks it up):
+Publish:
   gh release create v$version $dist/*.apk $dist/SHA256SUMS -R dougray/war-walking-app --title "WarWalker Android $version" --generate-notes
 EOF
