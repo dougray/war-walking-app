@@ -195,6 +195,9 @@ private fun LegendItem(hex: String, label: String) {
     }
 }
 
+/** Quick-pick loop lengths in km (about 12, 35 and 70 minutes at a walking pace). */
+val QUICK_PICKS_KM = listOf(1f, 3f, 6f)
+
 fun formatDistance(meters: Double, miles: Boolean): String =
     if (miles) "%.2f mi".format(meters / 1609.344) else "%.2f km".format(meters / 1000)
 
@@ -239,6 +242,14 @@ private fun RoutePanel(state: RoutesUiState, vm: RoutesViewModel, useMiles: Bool
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         GradientButton("Find route", onClick = vm::findRoute, enabled = state.busy == null && state.start != null, height = 44.dp)
         OutlinedButton(onClick = vm::useMyLocation) { Text("Start here") }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+        Text("Loop from here:", style = MaterialTheme.typography.bodySmall, color = NightRadar.TextSecondary)
+        QUICK_PICKS_KM.forEach { km ->
+            OutlinedButton(onClick = { vm.quickPick(km) }, enabled = state.busy == null) {
+                Text(if (useMiles) "%.1f mi".format(km / 1.609344f) else "${km.toInt()} km")
+            }
+        }
     }
     if (state.start == null) {
         Text("Long-press the map to choose a start point.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))

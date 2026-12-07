@@ -1,4 +1,4 @@
-# WarWalker: App Store listing (iOS 1.0.2, build 2)
+# WarWalker: App Store listing (iOS 1.1, build 1)
 
 Paste these into App Store Connect. Lengths were checked against Apple's limits
 (name 30, subtitle 30, promotional text 170, description 4000, keywords 100).
@@ -24,6 +24,7 @@ WORKS ON ITS OWN
 • Live map on free OpenStreetMap maps, with offline map downloads.
 • Route finder: loops of a chosen length through streets you haven't run yet.
 • History of every run, with its map, stats and a plain-text run log.
+• Share cards: your route's shape and stats as a picture, with the start and end hidden by default, plus a weekly goal and recap.
 • Training analysis: fitness, fatigue and form, weekly volume, best efforts, heart-rate zones, a personal heatmap and segments. Everything is computed on your phone.
 • Apple Health: saves runs as workouts with the route; reads steps and heart rate.
 • Apple Watch companion: start and stop runs, see time, distance, pace, heart rate, network counts and your next turn, with haptic turn alerts.
@@ -102,11 +103,12 @@ WiGLE and Strava accounts, so declare it rather than "Data Not Collected":
 
 2026 WarWalker contributors
 
-## What's New in This Version (1.0.2)
+## What's New in This Version (1.1)
 
-• New: Try WarWalker without a scanner. Settings > Scanner > Try a demo scanner connects a built-in simulated scanner, so you can see the radar, the live map and network logging indoors. Demo runs are marked Simulated and never uploaded, saved to Apple Health or counted in your streak.
-• Simulated runs can no longer be sent to Strava by hand from History.
-• Streaks, points and training now ignore simulated runs.
+• Share a run card: the shape of your route and your stats as a picture. The first and last 150 m are hidden by default, so it doesn't show where you live.
+• Weekly goal: pick a number of networks, track it on Profile and share a recap of your week.
+• Quick routes: one tap for a 10, 30 or 60 minute loop through streets that are new to you.
+• A short intro for first-time users.
 
 ## Other App Store Connect fields
 

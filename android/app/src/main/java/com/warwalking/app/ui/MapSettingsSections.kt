@@ -13,6 +13,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.GpsFixed
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -144,6 +145,30 @@ fun WigleUploadSettingsSection() {
         }
         result?.let { (ok, msg) ->
             Text(msg, style = MaterialTheme.typography.bodySmall, color = if (ok) NightRadar.Green else MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+/** Settings > Share cards: hide the start and end of the route on shared run cards. */
+@Composable
+fun ShareCardSettingsSection() {
+    val context = LocalContext.current
+    val settings by MapPrefs.settings(context).collectAsState()
+    SettingsCard(
+        "Share cards", Icons.Default.Share, NightRadar.Cyan,
+        subtitle = "The picture you can share after a walk: route, networks, distance and streak. No map, no place names.",
+    ) {
+        Row(
+            Modifier.fillMaxWidth().toggleable(settings.shareHidesEnds, role = Role.Switch) { on -> MapPrefs.update(context) { it.copy(shareHidesEnds = on) } }
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                Text("Hide start and end of route")
+                Text("Cuts the first and last 150 m off the route on shared cards, so they don't show where you live.",
+                    style = MaterialTheme.typography.labelSmall, color = NightRadar.TextSecondary)
+            }
+            Switch(checked = settings.shareHidesEnds, onCheckedChange = null)
         }
     }
 }

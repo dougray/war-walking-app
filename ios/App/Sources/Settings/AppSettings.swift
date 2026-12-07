@@ -26,6 +26,9 @@ final class AppSettings {
         mapShowsNetworks = defaults.object(forKey: Keys.mapNetworks) as? Bool ?? true
         mapShowsCoverage = defaults.object(forKey: Keys.mapCoverage) as? Bool ?? false
         mapShowsStreets = defaults.object(forKey: Keys.mapStreets) as? Bool ?? true
+        shareHidesEnds = defaults.object(forKey: Keys.shareHidesEnds) as? Bool ?? true
+        onboardingSeen = defaults.bool(forKey: Keys.onboardingSeen)
+        weeklyGoal = defaults.integer(forKey: Keys.weeklyGoal)
     }
 
     private enum Keys {
@@ -41,6 +44,9 @@ final class AppSettings {
         static let mapNetworks = "map.networks"
         static let mapCoverage = "map.coverage"
         static let mapStreets = "map.streets"
+        static let shareHidesEnds = "share.hidesEnds"
+        static let onboardingSeen = "onboarding.v1"
+        static let weeklyGoal = "weekly.goal"
     }
 
     /// Coordinates on the Run screen and target cards (DMM like the e-ink, or decimal).
@@ -55,6 +61,13 @@ final class AppSettings {
     var mapShowsNetworks: Bool { didSet { defaults.set(mapShowsNetworks, forKey: Keys.mapNetworks) } }
     var mapShowsCoverage: Bool { didSet { defaults.set(mapShowsCoverage, forKey: Keys.mapCoverage) } }
     var mapShowsStreets: Bool { didSet { defaults.set(mapShowsStreets, forKey: Keys.mapStreets) } }
+    /// Share cards cut the first and last 150 m off the route so they never show where you start or finish.
+    var shareHidesEnds: Bool { didSet { defaults.set(shareHidesEnds, forKey: Keys.shareHidesEnds) } }
+    static let shareTrimMeters = 150.0
+    /// Networks to find this week; 0 = no goal.
+    var weeklyGoal: Int { didSet { defaults.set(weeklyGoal, forKey: Keys.weeklyGoal) } }
+    /// The first-launch intro has been shown (or skipped).
+    var onboardingSeen: Bool { didSet { defaults.set(onboardingSeen, forKey: Keys.onboardingSeen) } }
 
     static var localeDefaultUnit: DistanceUnit {
         Locale.current.measurementSystem == .metric ? .km : .mi

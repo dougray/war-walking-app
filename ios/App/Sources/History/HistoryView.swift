@@ -199,6 +199,7 @@ struct RunDetailView: View {
             } header: { SectionLabel("Splits (\(settings.unit.label))") }
             .wwRows()
             Section {
+                ShareCardButton(run: run)
                 if let name = run.csvFileName, FileManager.default.fileExists(atPath: RunFiles.url(for: name).path) {
                     ShareLink(item: RunFiles.url(for: name)) {
                         Label("Share CSV (\(run.rowsLogged) rows)", systemImage: "square.and.arrow.up")

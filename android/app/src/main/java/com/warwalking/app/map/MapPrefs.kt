@@ -16,6 +16,10 @@ data class MapSettings(
     val wifiOnlyUploads: Boolean = false,
     /** Walk screen hero: true = map, false = radar. */
     val heroMap: Boolean = true,
+    /** Share cards cut the first and last 150 m off the route so they never show where you start or finish. */
+    val shareHidesEnds: Boolean = true,
+    /** Networks to find this week; 0 = no goal. */
+    val weeklyGoal: Int = 0,
 )
 
 /** Settings > GPS and WiGLE upload options. Plain SharedPreferences (nothing secret). */
@@ -36,6 +40,8 @@ object MapPrefs {
                     fixPreference = runCatching { FixPreference.valueOf(p.getString("fix", null) ?: "SCANNER") }.getOrDefault(FixPreference.SCANNER),
                     wifiOnlyUploads = p.getBoolean("wifi_only", false),
                     heroMap = p.getBoolean("hero_map", true),
+                    shareHidesEnds = p.getBoolean("share_hides_ends", true),
+                    weeklyGoal = p.getInt("weekly_goal", 0),
                 )
             )
             flow = created
@@ -50,6 +56,8 @@ object MapPrefs {
             .putString("fix", next.fixPreference.name)
             .putBoolean("wifi_only", next.wifiOnlyUploads)
             .putBoolean("hero_map", next.heroMap)
+            .putBoolean("share_hides_ends", next.shareHidesEnds)
+            .putInt("weekly_goal", next.weeklyGoal)
             .apply()
         flow?.value = next
     }

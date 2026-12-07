@@ -207,6 +207,8 @@ private fun WarWalkingApp() {
             onAddKey = { openSummary = null; selectedTab = 5 },
         )
     }
+    val showIntro by com.warwalking.app.ui.IntroPref.visible(appContext).collectAsState()
+    if (showIntro) com.warwalking.app.ui.OnboardingDialog(onDone = { com.warwalking.app.ui.IntroPref.markSeen(appContext) })
     val routesState by routesViewModel.state.collectAsState()
 
     val healthPermissionLauncher = rememberLauncherForActivityResult(

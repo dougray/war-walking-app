@@ -1,0 +1,4 @@
+New: share a card of any walk, with your route's shape and stats. The start and end of the route are hidden by default.
+New: set a weekly networks goal and share a recap of your week.
+New: one-tap loops from where you are.
+New: a short intro for first-time users.

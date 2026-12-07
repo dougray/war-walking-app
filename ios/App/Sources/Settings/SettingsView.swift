@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(ScannerManager.self) private var scanner
     @Environment(RunEngine.self) private var engine
     @AppStorage("worksWith.pocketnomad.dismissed") private var pocketNomadDismissed = false
+    @State private var showIntro = false
 
     var body: some View {
         @Bindable var settings = settings
@@ -55,6 +56,15 @@ struct SettingsView: View {
                 }
                 .wwRows()
 
+                Section {
+                    Toggle("Hide start and end of route", isOn: $settings.shareHidesEnds)
+                } header: {
+                    IconHeader(title: "Share cards", symbol: "square.and.arrow.up", color: Theme.cyan)
+                } footer: {
+                    Text("Cuts the first and last 150 m off the route on shared run cards, so they don't show where you live.")
+                }
+                .wwRows()
+
                 EinkSettingsSection().wwRows()
 
                 Section {
@@ -88,6 +98,7 @@ struct SettingsView: View {
 
                 Section {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?")
+                    Button("Show intro again", systemImage: "questionmark.circle") { showIntro = true }
                     LabeledContent("Scanner protocol", value: "v\(ScannerProtocol.version)")
                     Text("Passive scanning only. Your runs stay on this phone; scan files go only to WiGLE, with your own key.")
                         .font(.footnote).foregroundStyle(Theme.textSecondary)
@@ -107,6 +118,7 @@ struct SettingsView: View {
             }
             .onChange(of: settings.eink) { _, _ in engine.pushSettings() }
             .onChange(of: settings.unit) { _, _ in engine.pushSettings() }
+            .fullScreenCover(isPresented: $showIntro) { OnboardingView() }
         }
     }
 }

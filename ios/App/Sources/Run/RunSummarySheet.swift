@@ -38,6 +38,8 @@ private struct RunSummaryContent: View {
                     if let run = runs.first {
                         RunMapPanel(run: run, height: 250, showsChips: false)
                         RunStatsCard(run: run)
+                        ShareCardButton(run: run).buttonStyle(.borderedProminent).tint(Theme.green).foregroundStyle(Theme.bgTop)
+                            .frame(maxWidth: .infinity)
                         CardHeader(title: "WiGLE")
                         WigleUploadPanel(run: run, onOpenSettings: { dismiss(); AppNavigation.shared.tab = .settings })
                         if engine.phase == .idle, let m = engine.lastMessage, engine.lastFinishedRunID == run.id {

@@ -76,6 +76,13 @@ class RoutesViewModel(context: Context) : ViewModel() {
         else _state.update { it.copy(start = here, error = null) }
     }
 
+    /** One-tap loop from here: [km], fresh streets for me, start at my location. */
+    fun quickPick(km: Float) {
+        _state.update { it.copy(targetKm = km, mode = RouteMode.FRESH_FOR_ME, showCity = false) }
+        if (_state.value.start == null) useMyLocation()
+        findRoute() // says "Set a start point first." if there is still no start
+    }
+
     fun setStart(p: LatLon) = _state.update { it.copy(start = p, route = null, error = null) }
     fun setTarget(km: Float) = _state.update { it.copy(targetKm = km) }
     fun setMode(mode: RouteMode) = _state.update { it.copy(mode = mode) }

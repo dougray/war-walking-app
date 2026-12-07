@@ -195,6 +195,14 @@ struct RoutesView: View {
                     .buttonStyle(GradientButtonStyle(minHeight: 40, font: .callout.weight(.bold)))
                     Button("Start here") { model.useMyLocation() }.buttonStyle(TintedButtonStyle())
                 }
+                HStack(spacing: 8) {
+                    Text("Loop from here:").font(.caption).foregroundStyle(Theme.textSecondary)
+                    ForEach(QuickPick.allCases) { pick in
+                        Button(pick.label) { model.quickPick(pick, runs: runs) }
+                            .buttonStyle(TintedButtonStyle(tint: Theme.green))
+                            .disabled(model.busy != nil)
+                    }
+                }
                 if let saved = model.activeRoute {
                     Label("Following \(saved.name) on your next run", systemImage: "checkmark.circle.fill")
                         .font(.caption).foregroundStyle(Theme.green)

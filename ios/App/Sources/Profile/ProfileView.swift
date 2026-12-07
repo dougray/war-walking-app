@@ -21,6 +21,7 @@ struct ProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     streakAndPoints
+                    WeeklyGoalCard(runs: runs, streak: streak)
                     CardHeader(title: "Last 7 days (points)")
                     Card { sevenDayChart }
                     CardHeader(title: "All time")

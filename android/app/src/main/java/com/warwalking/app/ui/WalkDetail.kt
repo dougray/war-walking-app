@@ -63,6 +63,9 @@ import com.warwalking.app.data.decodeRoutePoints
 import com.warwalking.app.data.formatCount
 import com.warwalking.app.geo.BBox
 import com.warwalking.app.geo.LatLon
+import com.warwalking.app.map.MapPrefs
+import com.warwalking.app.share.ShareCardRenderer
+import com.warwalking.app.share.toShareCard
 import com.warwalking.app.map.Sighting
 import com.warwalking.app.map.SightingStore
 import com.warwalking.app.map.Targets
@@ -167,6 +170,17 @@ fun WalkDetailDialog(
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (target != null) TargetDetailCard(target, highlight, null, onClose = { selected = null })
                 WalkStats(session, miles)
+                GradientButton(
+                    "Share run card",
+                    onClick = {
+                        val data = session.toShareCard(
+                            sessions, track, miles, MapPrefs.settings(context).value.shareHidesEnds,
+                            Instant.ofEpochMilli(session.startTime).atZone(ZoneId.systemDefault()).format(WHEN), "WarWalker run",
+                        )
+                        ShareCardRenderer.share(context, data)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 WigleUploadCard(
                     session = session,
                     state = UploadQueue.state(session, session.id in uploading, signedIn == true),

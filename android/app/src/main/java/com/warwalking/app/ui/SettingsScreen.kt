@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
@@ -152,6 +153,7 @@ fun SettingsScreen(
       }
 
       WigleUploadSettingsSection()
+      ShareCardSettingsSection()
 
       SettingsCard(
           "Scanning", Icons.Default.Radar, NightRadar.Green,
@@ -186,6 +188,8 @@ fun SettingsScreen(
         UnitsSection()
         StravaSection()
         PocketNomadCard()
+        val introContext = LocalContext.current
+        TextButton(onClick = { IntroPref.show(introContext) }) { Text("Show intro again", color = NightRadar.Cyan) }
         Spacer(modifier = Modifier.height(24.dp))
     }
 }

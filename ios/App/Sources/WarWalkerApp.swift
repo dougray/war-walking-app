@@ -74,6 +74,15 @@ struct RootView: View {
     enum Tab: Hashable { case run, routes, history, profile, settings }
 
     @State private var nav = AppNavigation.shared
+    @Environment(AppSettings.self) private var settings
+    @State private var showIntro = false
+
+    /// Not for screenshots, demo recordings or tests: those launch with their own flags.
+    static var skipsIntro: Bool {
+        let a = ProcessInfo.processInfo.arguments
+        return ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || a.contains("-WWDemoData") || a.contains("-WWDemoScanner") || a.contains("-WWTab")
+    }
 
     static var initialTab: Tab {
         let args = ProcessInfo.processInfo.arguments
@@ -105,5 +114,7 @@ struct RootView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(Tab.settings)
         }
+        .onAppear { if !settings.onboardingSeen && !Self.skipsIntro { showIntro = true } }
+        .fullScreenCover(isPresented: $showIntro) { OnboardingView() }
     }
 }

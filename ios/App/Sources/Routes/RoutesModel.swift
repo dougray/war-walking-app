@@ -97,6 +97,17 @@ final class RoutesModel {
         loadArea()
     }
 
+    /// One-tap "X-minute loop from here": fresh streets for me, time target, start at my location.
+    func quickPick(_ pick: QuickPick, runs: [RunRecord]) {
+        target = .time
+        targetMinutes = Double(pick.minutes)
+        mode = .freshForMe
+        showCity = false
+        if start == nil { useMyLocation() }
+        guard start != nil else { return } // useMyLocation has said why
+        findRoute(runs: runs)
+    }
+
     func useMyLocation() {
         let loc = LocationTracker.shared
         if let l = loc.latest {
@@ -265,4 +276,12 @@ final class RoutesModel {
         targetKm = 1.5
         findRoute(runs: runs)
     }
+}
+
+/// Quick-pick buttons on the Routes card.
+enum QuickPick: Int, CaseIterable, Identifiable {
+    case short = 10, medium = 30, long = 60
+    var id: Int { rawValue }
+    var minutes: Int { rawValue }
+    var label: String { "\(rawValue) min" }
 }

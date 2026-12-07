@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -64,6 +65,8 @@ fun ProfileScreen(viewModel: ProfileViewModel, onAddKey: () -> Unit = {}) {
             .padding(16.dp)
     ) {
         StreakHero(localHistory)
+        Spacer(Modifier.height(12.dp))
+        WeeklyGoalCard(localHistory)
         Spacer(Modifier.height(12.dp))
         when (val current = state) {
             is ProfileUiState.NotSignedIn -> RadarCard(Modifier.fillMaxWidth(), borderColor = NightRadar.Cyan.copy(alpha = 0.4f)) {
@@ -273,5 +276,55 @@ private fun MonthBar(label: String, value: Int, fraction: Float, color: Color) {
         com.warwalking.app.ui.theme.GaugeBar(fraction, color, Modifier.weight(1f), height = 8.dp)
         Text(formatCount(value), style = RadarText.smallNumber.copy(fontSize = 12.sp, lineHeight = 14.sp), color = NightRadar.TextPrimary,
             modifier = Modifier.width(64.dp).padding(start = 8.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+    }
+}
+
+/** This week's progress toward a networks goal, a goal picker, and a shareable week recap. */
+@Composable
+private fun WeeklyGoalCard(sessions: List<WalkSessionEntity>) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val settings by com.warwalking.app.map.MapPrefs.settings(context).collectAsState()
+    val miles by com.warwalking.app.scanner.UnitsPref.useMiles(context).collectAsState()
+    val week = remember(sessions) { com.warwalking.app.share.WeekStats.compute(sessions) }
+    val streak = remember(sessions) { StreakCalculator.currentStreak(sessions) }
+    var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    RadarCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel("This week", color = NightRadar.Gold)
+            Spacer(Modifier.weight(1f))
+            androidx.compose.foundation.layout.Box {
+                androidx.compose.material3.TextButton(onClick = { menu = true }) {
+                    Text(if (settings.weeklyGoal == 0) "No goal" else "${formatCount(settings.weeklyGoal)} networks", color = NightRadar.Cyan)
+                }
+                androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    com.warwalking.app.share.WeekStats.GOAL_CHOICES.forEach { g ->
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(if (g == 0) "No goal" else "${formatCount(g)} networks") },
+                            onClick = { com.warwalking.app.map.MapPrefs.update(context) { it.copy(weeklyGoal = g) }; menu = false },
+                        )
+                    }
+                }
+            }
+        }
+        val p = week.progress(settings.weeklyGoal)
+        if (p != null) {
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth().height(8.dp),
+                color = NightRadar.Green, trackColor = NightRadar.Border,
+            )
+            Text("${formatCount(week.networks)} of ${formatCount(settings.weeklyGoal)} networks" + if (p >= 1.0) " · goal reached" else "",
+                style = MaterialTheme.typography.bodySmall, color = NightRadar.TextSecondary, modifier = Modifier.padding(top = 6.dp))
+        } else {
+            Text("${formatCount(week.networks)} networks this week. Pick a goal to track it.",
+                style = MaterialTheme.typography.bodySmall, color = NightRadar.TextSecondary)
+        }
+        androidx.compose.material3.TextButton(onClick = {
+            val start = com.warwalking.app.share.WeekStats.weekStart(java.time.LocalDate.now())
+            val f = DateTimeFormatter.ofPattern("MMM d")
+            val label = "${start.format(f)} – ${start.plusDays(6).format(f)}"
+            com.warwalking.app.share.ShareCardRenderer.shareBitmap(
+                context, com.warwalking.app.share.WeekCardRenderer.render(week, settings.weeklyGoal, streak, miles, label), "Share week recap",
+            )
+        }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("Share week recap", color = NightRadar.Cyan) }
     }
 }

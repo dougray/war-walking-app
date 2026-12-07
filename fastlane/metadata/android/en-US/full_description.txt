@@ -11,6 +11,12 @@ REQUIRES A WIGLE ACCOUNT
 
 WarWalker is a client for WiGLE, not a replacement for it. You'll need a free WiGLE account and its API credentials (separate from your website password — grab them from your Account page at wigle.net) to upload scans and see your stats. There is no separate WarWalker account and no WarWalker server in between: the app talks to api.wigle.net directly, over HTTPS, using your credentials.
 
+SHARE AND SET GOALS
+
+• Share a card of any walk: the shape of your route (no map, start and end hidden by default) and your stats.
+• Pick a weekly networks goal and share a recap of your week.
+• One-tap loops from where you are when you want somewhere new to walk.
+
 PRIVATE BY DESIGN
 
 • No ads, no analytics, no crash-reporting SDKs, no tracking of any kind.
