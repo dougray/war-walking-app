@@ -1,0 +1,1 @@
+Saved Strava and WiGLE keys are never stored unencrypted, even if the phone's secure storage fails.
