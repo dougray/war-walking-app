@@ -635,6 +635,7 @@ class WarWalkingService : Service(), SensorEventListener {
                 sessionEntity = sessionEntity.copy(id = dao.insert(sessionEntity))
                 // Saved: a restart from here on must never resurrect this walk.
                 ActiveWalkStore.clear(applicationContext)
+                runCatching { com.warwalking.app.share.RecapReminder.refresh(applicationContext) }
                 log?.note("Walk saved (${if (isSimulated) "simulated, not added to seen networks" else "$newToMe new to this phone"}; steps ${if (healthConnectGranted) "from Health Connect" else "not verified"})")
                 // Opens the end-of-walk summary right away; its WiGLE section follows the upload live.
                 WalkSessionState.showSummary(sessionEntity.id)
