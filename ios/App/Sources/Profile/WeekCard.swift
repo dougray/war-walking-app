@@ -88,6 +88,8 @@ struct WeeklyGoalCard: View {
     let streak: Int
     @Environment(AppSettings.self) private var settings
     @State private var recap: Image?
+    @State private var refused = false
+    @Environment(\.modelContext) private var context
 
     private var week: WeekStats {
         WeekStats.compute(runs.map { WeekStats.Run(end: $0.endTime, networks: $0.apDiscovered, newToYou: $0.newToYou,
@@ -117,12 +119,31 @@ struct WeeklyGoalCard: View {
                     Text("\(RunFormat.count(week.networks)) networks this week. Pick a goal to track it.")
                         .font(.callout).foregroundStyle(Theme.textSecondary)
                 }
+                Toggle("Weekly recap reminder", isOn: Binding(
+                    get: { settings.recapReminder },
+                    set: { on in
+                        refused = false
+                        guard on else { settings.recapReminder = false; return }
+                        Task {
+                            let allowed = await RecapReminder.authorize()
+                            settings.recapReminder = allowed
+                            refused = !allowed
+                        }
+                    }))
+                    .font(.callout).tint(Theme.green)
+                if refused {
+                    Text("Notifications are off for WarWalker. Turn them on in the Settings app.")
+                        .font(.caption).foregroundStyle(Theme.textSecondary)
+                }
                 if let recap {
                     ShareLink(item: recap, preview: SharePreview("My WarWalker week", image: recap)) {
                         Label("Share week recap", systemImage: "square.and.arrow.up")
                     }
                 }
             }
+        }
+        .task(id: "\(week)-\(settings.weeklyGoal)-\(settings.recapReminder)") {
+            await RecapReminder.refresh(context: context, settings: settings)
         }
         .task(id: "\(week)-\(settings.weeklyGoal)-\(streak)-\(settings.unit.rawValue)") {
             if let ui = WeekCardRenderer.image(week: week, goal: settings.weeklyGoal, streak: streak, unit: settings.unit) {

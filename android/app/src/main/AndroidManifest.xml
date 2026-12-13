@@ -99,6 +99,11 @@
                 android:resource="@xml/share_paths" />
         </provider>
 
+        <!-- Shows the weekly recap reminder when its alarm goes off. -->
+        <receiver
+            android:name=".share.RecapReceiver"
+            android:exported="false" />
+
         <service
             android:name=".service.WarWalkingService"
             android:foregroundServiceType="location"

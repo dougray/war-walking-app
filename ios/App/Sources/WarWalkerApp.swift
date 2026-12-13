@@ -19,7 +19,7 @@ struct WarWalkerApp: App {
         //   Integrations.coverage = StreetCoverage(container: container)
         //   Integrations.finishHooks = [HealthWorkoutHook(), StravaUploadHook()]
         Integrations.watch = PhoneWatchLink.shared
-        Integrations.finishHooks += [HealthWorkoutHook(), StravaUploadHook(container: container)]
+        Integrations.finishHooks += [HealthWorkoutHook(), StravaUploadHook(container: container), RecapReminderHook()]
         Integrations.coverage = StreetCoverage(container: container)
         let engine = RunEngine.shared
         engine.container = container
@@ -62,6 +62,8 @@ struct WarWalkerApp: App {
                 RunEngine.shared.appBecameActive()
                 Task { @MainActor in
                     await StepVerifier.shared.recheckPending(context: container.mainContext)
+                    // A new week, or one with runs saved since: put the recap reminder right.
+                    await RecapReminder.refresh(context: container.mainContext)
                     await RunUploader().retryPending(context: container.mainContext)
                     if !DemoMode.isOn { await UploadCenter.shared.followUp(context: container.mainContext) }
                 }

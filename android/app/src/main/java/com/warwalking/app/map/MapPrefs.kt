@@ -20,6 +20,8 @@ data class MapSettings(
     val shareHidesEnds: Boolean = true,
     /** Networks to find this week; 0 = no goal. */
     val weeklyGoal: Int = 0,
+    /** Notify with the week's totals on the last evening of the week. Off until asked for. */
+    val recapReminder: Boolean = false,
 )
 
 /** Settings > GPS and WiGLE upload options. Plain SharedPreferences (nothing secret). */
@@ -42,6 +44,7 @@ object MapPrefs {
                     heroMap = p.getBoolean("hero_map", true),
                     shareHidesEnds = p.getBoolean("share_hides_ends", true),
                     weeklyGoal = p.getInt("weekly_goal", 0),
+                    recapReminder = p.getBoolean("recap_reminder", false),
                 )
             )
             flow = created
@@ -58,6 +61,7 @@ object MapPrefs {
             .putBoolean("hero_map", next.heroMap)
             .putBoolean("share_hides_ends", next.shareHidesEnds)
             .putInt("weekly_goal", next.weeklyGoal)
+            .putBoolean("recap_reminder", next.recapReminder)
             .apply()
         flow?.value = next
     }

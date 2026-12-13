@@ -29,6 +29,7 @@ final class AppSettings {
         shareHidesEnds = defaults.object(forKey: Keys.shareHidesEnds) as? Bool ?? true
         onboardingSeen = defaults.bool(forKey: Keys.onboardingSeen)
         weeklyGoal = defaults.integer(forKey: Keys.weeklyGoal)
+        recapReminder = defaults.bool(forKey: Keys.recapReminder)
     }
 
     private enum Keys {
@@ -47,6 +48,7 @@ final class AppSettings {
         static let shareHidesEnds = "share.hidesEnds"
         static let onboardingSeen = "onboarding.v1"
         static let weeklyGoal = "weekly.goal"
+        static let recapReminder = "weekly.reminder"
     }
 
     /// Coordinates on the Run screen and target cards (DMM like the e-ink, or decimal).
@@ -66,6 +68,8 @@ final class AppSettings {
     static let shareTrimMeters = 150.0
     /// Networks to find this week; 0 = no goal.
     var weeklyGoal: Int { didSet { defaults.set(weeklyGoal, forKey: Keys.weeklyGoal) } }
+    /// Notify with the week's totals on the last evening of the week. Off until asked for.
+    var recapReminder: Bool { didSet { defaults.set(recapReminder, forKey: Keys.recapReminder) } }
     /// The first-launch intro has been shown (or skipped).
     var onboardingSeen: Bool { didSet { defaults.set(onboardingSeen, forKey: Keys.onboardingSeen) } }
 

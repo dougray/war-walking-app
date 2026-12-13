@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.health.connect.client.PermissionController
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.warwalking.app.data.AppDatabase
 import com.warwalking.app.data.StreakCalculator
@@ -68,6 +69,7 @@ import com.warwalking.app.health.HealthConnectManager
 import com.warwalking.app.service.WalkPhase
 import com.warwalking.app.service.WalkSessionState
 import com.warwalking.app.service.WarWalkingService
+import com.warwalking.app.share.RecapReminder
 import com.warwalking.app.ui.CredentialViewModel
 import com.warwalking.app.ui.HistoryScreen
 import com.warwalking.app.ui.HistoryViewModel
@@ -97,6 +99,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         WalkSessionState.visibleScreens++
+        // A new week, or one with walks saved since: put the recap reminder right.
+        lifecycleScope.launch { RecapReminder.refresh(this@MainActivity) }
     }
 
     override fun onStop() {

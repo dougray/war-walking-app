@@ -288,6 +288,15 @@ private fun WeeklyGoalCard(sessions: List<WalkSessionEntity>) {
     val week = remember(sessions) { com.warwalking.app.share.WeekStats.compute(sessions) }
     val streak = remember(sessions) { StreakCalculator.currentStreak(sessions) }
     var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var refused by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    fun setReminder(on: Boolean) = com.warwalking.app.map.MapPrefs.update(context) { it.copy(recapReminder = on) }
+    val askToNotify = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted -> refused = !granted; setReminder(granted) }
+    // Any change to the walks, the goal or the switch moves or rewrites the reminder.
+    androidx.compose.runtime.LaunchedEffect(sessions, settings.weeklyGoal, settings.recapReminder) {
+        com.warwalking.app.share.RecapReminder.refresh(context)
+    }
     RadarCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SectionLabel("This week", color = NightRadar.Gold)
@@ -318,6 +327,17 @@ private fun WeeklyGoalCard(sessions: List<WalkSessionEntity>) {
             Text("${formatCount(week.networks)} networks this week. Pick a goal to track it.",
                 style = MaterialTheme.typography.bodySmall, color = NightRadar.TextSecondary)
         }
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Weekly recap reminder", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            androidx.compose.material3.Switch(checked = settings.recapReminder, onCheckedChange = { on ->
+                refused = false
+                val needsAsk = on && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                if (needsAsk) askToNotify.launch(android.Manifest.permission.POST_NOTIFICATIONS) else setReminder(on)
+            })
+        }
+        if (refused) Text("Notifications are off for WarWalker. Turn them on in system settings.",
+            style = MaterialTheme.typography.bodySmall, color = NightRadar.TextSecondary)
         androidx.compose.material3.TextButton(onClick = {
             val start = com.warwalking.app.share.WeekStats.weekStart(java.time.LocalDate.now())
             val f = DateTimeFormatter.ofPattern("MMM d")
